@@ -317,5 +317,132 @@ class Trie {
         return node.isWord;
     }
 }`
+  },
+  hashTable: {
+    javascript: `const DELETED = Symbol("deleted");
+class HashTable {
+  constructor(capacity = 8) {
+    this.slots = Array(capacity).fill(null);
+  }
+  hash(key) { return ((key % this.slots.length) + this.slots.length) % this.slots.length; }
+  insert(key) {
+    const start = this.hash(key);
+    let firstDeleted = -1;
+    for (let step = 0; step < this.slots.length; step++) {
+      const i = (start + step) % this.slots.length;
+      if (this.slots[i] === key) return false;
+      if (this.slots[i] === DELETED && firstDeleted < 0) firstDeleted = i;
+      if (this.slots[i] === null) {
+        this.slots[firstDeleted < 0 ? i : firstDeleted] = key;
+        return true;
+      }
+    }
+    if (firstDeleted >= 0) { this.slots[firstDeleted] = key; return true; }
+    return false;
+  }
+  search(key) {
+    const start = this.hash(key);
+    for (let step = 0; step < this.slots.length; step++) {
+      const i = (start + step) % this.slots.length;
+      if (this.slots[i] === null) return -1;
+      if (this.slots[i] === key) return i;
+    }
+    return -1;
+  }
+  remove(key) {
+    const index = this.search(key);
+    if (index < 0) return false;
+    this.slots[index] = DELETED;
+    return true;
+  }
+}`,
+    c: `#include <stdbool.h>
+#define CAPACITY 8
+typedef enum { EMPTY, OCCUPIED, DELETED } State;
+typedef struct { int key; State state; } Slot;
+typedef struct { Slot slots[CAPACITY]; } HashTable;
+
+void init(HashTable *table) {
+    for (int i = 0; i < CAPACITY; i++) table->slots[i].state = EMPTY;
+}
+int hashIndex(int key) { return ((key % CAPACITY) + CAPACITY) % CAPACITY; }
+int search(HashTable *table, int key) {
+    int start = hashIndex(key);
+    for (int step = 0; step < CAPACITY; step++) {
+        int i = (start + step) % CAPACITY;
+        Slot slot = table->slots[i];
+        if (slot.state == EMPTY) return -1;
+        if (slot.state == OCCUPIED && slot.key == key) return i;
+    }
+    return -1;
+}
+bool insert(HashTable *table, int key) {
+    int start = hashIndex(key), firstDeleted = -1;
+    for (int step = 0; step < CAPACITY; step++) {
+        int i = (start + step) % CAPACITY;
+        Slot *slot = &table->slots[i];
+        if (slot->state == OCCUPIED && slot->key == key) return false;
+        if (slot->state == DELETED && firstDeleted < 0) firstDeleted = i;
+        if (slot->state == EMPTY) {
+            int target = firstDeleted < 0 ? i : firstDeleted;
+            table->slots[target] = (Slot){key, OCCUPIED};
+            return true;
+        }
+    }
+    if (firstDeleted >= 0) {
+        table->slots[firstDeleted] = (Slot){key, OCCUPIED};
+        return true;
+    }
+    return false;
+}
+bool removeKey(HashTable *table, int key) {
+    int i = search(table, key);
+    if (i < 0) return false;
+    table->slots[i].state = DELETED;
+    return true;
+}`,
+    java: `class LinearProbingHashTable {
+    private final int[] keys;
+    private final byte[] state; // 0 empty, 1 occupied, 2 deleted
+
+    LinearProbingHashTable(int capacity) {
+        keys = new int[capacity];
+        state = new byte[capacity];
+    }
+    private int hash(int key) { return Math.floorMod(key, keys.length); }
+    int search(int key) {
+        int start = hash(key);
+        for (int step = 0; step < keys.length; step++) {
+            int i = (start + step) % keys.length;
+            if (state[i] == 0) return -1;
+            if (state[i] == 1 && keys[i] == key) return i;
+        }
+        return -1;
+    }
+    boolean insert(int key) {
+        int start = hash(key), firstDeleted = -1;
+        for (int step = 0; step < keys.length; step++) {
+            int i = (start + step) % keys.length;
+            if (state[i] == 1 && keys[i] == key) return false;
+            if (state[i] == 2 && firstDeleted < 0) firstDeleted = i;
+            if (state[i] == 0) {
+                int target = firstDeleted < 0 ? i : firstDeleted;
+                keys[target] = key; state[target] = 1;
+                return true;
+            }
+        }
+        if (firstDeleted >= 0) {
+            keys[firstDeleted] = key; state[firstDeleted] = 1;
+            return true;
+        }
+        return false;
+    }
+    boolean remove(int key) {
+        int i = search(key);
+        if (i < 0) return false;
+        state[i] = 2; // deleted tombstone keeps later probes searchable
+        return true;
+    }
+}`
   }
 };

@@ -310,9 +310,10 @@ function route(){
   const linkedListing=id==='linked-list';
   const treeing=id==='tree';
   const trieing=id==='trie';
+  const hashTable=id==='hash-table';
   const graphAlgorithm=id.startsWith('graph/')?id.slice(6):'';
   const item=algorithms.find(s=>s.id===id);
-  $('homePage').hidden=!!item||racing||quizzing||graphing||structuring||linkedListing||treeing||trieing;
+  $('homePage').hidden=!!item||racing||quizzing||graphing||structuring||linkedListing||treeing||trieing||hashTable;
   $('workspace').hidden=!item;
   $('racePage').hidden=!racing;
   $('quizPage').hidden=!quizzing;
@@ -321,7 +322,11 @@ function route(){
   $('linkedListPage').hidden=!linkedListing;
   $('treePage').hidden=!treeing;
   $('triePage').hidden=!trieing;
-  if(treeing){
+  $('hashTablePage').hidden=!hashTable;
+  if(hashTable){
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveHashTableUI.show();
+    document.title='Hash Table | AlgoHive';
+  }else if(treeing){
     pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveTreeUI.show();
     document.title='Binary Search Tree | AlgoHive';
   }else if(trieing){

@@ -34,7 +34,7 @@ const AlgoHiveStructureCodeUI = (() => {
     });
   }
   function show(kind){
-    const id=kind==='stack'||kind==='queue'?'structureCodePanel':kind==='linkedList'?'linkedListCodePanel':kind==='tree'?'treeCodePanel':'trieCodePanel';
+    const id=kind==='stack'||kind==='queue'?'structureCodePanel':kind==='linkedList'?'linkedListCodePanel':kind==='tree'?'treeCodePanel':kind==='trie'?'trieCodePanel':'hashTableCodePanel';
     const panel=panels.get(id);if(!panel)return;
     const examples=AlgoHiveStructureCode[kind];if(!examples)return;
     panel.views.forEach((entry,language)=>{entry.code.textContent=examples[language]||'Example unavailable.';});
@@ -44,5 +44,6 @@ const AlgoHiveStructureCodeUI = (() => {
   mount('linkedListCodePanel','Linked list');
   mount('treeCodePanel','Binary search tree');
   mount('trieCodePanel','Trie');
+  mount('hashTableCodePanel','Hash table');
   return {show};
 })();

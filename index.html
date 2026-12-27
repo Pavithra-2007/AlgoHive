@@ -124,6 +124,10 @@
     <div><p class="eyebrow">DATA STRUCTURE</p><h2>Trie</h2><p>Store words by shared prefixes and explore each character path.</p></div>
     <a class="race-entry-link" href="#/trie">Open trie lab →</a>
   </article>
+  <article class="data-structure-entry">
+    <div><p class="eyebrow">DATA STRUCTURE</p><h2>Hash Table</h2><p>See hash indexes, collisions, and linear probing in action.</p></div>
+    <a class="race-entry-link" href="#/hash-table">Open hash table lab →</a>
+  </article>
 </div>
 <div class="race-entry quiz-entry">
   <div><p class="eyebrow">PRACTICE</p><h2>Interactive Quiz</h2><p>Predict the next comparison and check your understanding.</p></div>
@@ -221,6 +225,28 @@
     <p class="structure-hint">Filled nodes mark the end of a stored word. A shared branch represents a shared prefix.</p>
   </section>
   <section id="trieCodePanel" class="panel data-structure-code" aria-label="Trie code"></section>
+</div>
+<div id="hashTablePage" hidden>
+  <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Hash Table</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
+  <section class="panel hash-table-controls">
+    <div><p class="eyebrow">DATA STRUCTURE LAB</p><h2>Open addressing with linear probing</h2><p>The hash function maps each integer to an index. When that slot is occupied, the table checks the next slot until it finds the key or an empty slot.</p></div>
+    <div class="hash-table-input-row">
+      <label>Integer key<input id="hashTableKey" type="number" step="1" placeholder="Enter an integer"></label>
+      <label>Capacity<input id="hashTableCapacity" type="number" min="4" max="16" value="8"></label>
+      <button id="hashTableInsert" class="primary">Insert</button>
+      <button id="hashTableSearch">Search</button>
+      <button id="hashTableDelete">Delete</button>
+      <button id="hashTableClear">Clear</button>
+    </div>
+  </section>
+  <p id="hashTableStatus" class="structure-status" role="status">Ready. Insert a key to begin.</p>
+  <section class="panel structure-stage hash-table-stage">
+    <div class="structure-stage-head"><h2>Table slots</h2><span id="hashTableCount">0 / 8 keys</span></div>
+    <p id="hashTableFormula" class="hash-table-formula">Hash function: index = key mod capacity</p>
+    <div id="hashTableVisual" class="hash-table-visual" role="list" aria-label="Hash table slots"></div>
+    <p id="hashTableProbeHint" class="structure-hint">Insert two keys with the same hash index to watch linear probing resolve a collision.</p>
+  </section>
+  <section id="hashTableCodePanel" class="panel data-structure-code" aria-label="Hash table code"></section>
 </div>
 <div id="graphPage" hidden>
   <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Graph Algorithms</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
@@ -381,7 +407,7 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="structures-engine.js"></script><script src="structures.js"></script><script src="linked-list-engine.js"></script><script src="linked-list.js"></script><script src="tree-engine.js"></script><script src="tree.js"></script><script src="trie-engine.js"></script><script src="trie.js"></script><script src="data-structure-code.js"></script><script src="data-structure-code-ui.js"></script><script src="graph-engine.js"></script><script src="graph-code-js.js"></script><script src="graph-code-c.js"></script><script src="graph-code-java.js"></script><script src="graph.js"></script><script src="quiz.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="structures-engine.js"></script><script src="structures.js"></script><script src="linked-list-engine.js"></script><script src="linked-list.js"></script><script src="tree-engine.js"></script><script src="tree.js"></script><script src="trie-engine.js"></script><script src="trie.js"></script><script src="hash-table-engine.js"></script><script src="hash-table.js"></script><script src="data-structure-code.js"></script><script src="data-structure-code-ui.js"></script><script src="graph-engine.js"></script><script src="graph-code-js.js"></script><script src="graph-code-c.js"></script><script src="graph-code-java.js"></script><script src="graph.js"></script><script src="quiz.js"></script><script src="app.js"></script>
 </body></html>
 
 

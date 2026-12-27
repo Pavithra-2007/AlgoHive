@@ -34,6 +34,8 @@ Open Linked List to add nodes at either end, remove or find a value, and follow 
 
 Open Binary Search Tree to insert and search whole numbers or inspect inorder, preorder, and postorder traversals. Open Trie to store words, search for exact words, and check prefixes.
 
+Open Hash Table to insert, search, and delete integer keys. It uses modulo hashing and linear probing, and marks deleted slots so searches can continue through a collision chain.
+
 Each data structure lab includes JavaScript, C, and Java reference implementations.
 
 ## Graph algorithms
@@ -65,6 +67,7 @@ node --test sorts.test.js searches.test.js race.test.js learning.test.js
 - `linked-list-engine.js` and `linked-list.js` — singly linked list operations and visualization
 - `tree-engine.js` and `tree.js` — binary search tree operations, search path, and traversals
 - `trie-engine.js` and `trie.js` — word and prefix operations with shared character paths
+- `hash-table-engine.js` and `hash-table.js` — open-addressed hash table with linear probing
 - `data-structure-code.js` and `data-structure-code-ui.js` — JavaScript, C, and Java examples for the data structure labs
 - `learning.js` — pseudocode and custom-array validation
 - `algorithm-code.js`, `algorithm-code-c.js`, and `algorithm-code-java.js` — reference functions in JavaScript, C, and Java

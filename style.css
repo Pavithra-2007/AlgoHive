@@ -1502,32 +1502,42 @@ body:has(#linkedListPage:not([hidden])) .app > header {display:none}
 }
 
 body:has(#treePage:not([hidden])) .site-backdrop,
-body:has(#triePage:not([hidden])) .site-backdrop {
+body:has(#triePage:not([hidden])) .site-backdrop,
+body:has(#hashTablePage:not([hidden])) .site-backdrop {
   display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
 }
 body:has(#treePage:not([hidden])) .app,
-body:has(#triePage:not([hidden])) .app {
+body:has(#triePage:not([hidden])) .app,
+body:has(#hashTablePage:not([hidden])) .app {
   position:relative;z-index:1;width:100%;max-width:1500px;
   padding:clamp(16px,3vw,44px) clamp(16px,4vw,72px);
 }
 body:has(#treePage:not([hidden])) .app > header,
-body:has(#triePage:not([hidden])) .app > header {display:none}
-#treePage,#triePage {display:flex;flex-direction:column;gap:14px}
+body:has(#triePage:not([hidden])) .app > header,
+body:has(#hashTablePage:not([hidden])) .app > header {display:none}
+#treePage,#triePage,#hashTablePage {display:flex;flex-direction:column;gap:14px}
 #treePage .tree-controls,#treePage .tree-stage,#triePage .trie-controls,#triePage .trie-stage {
   margin:0;background:rgba(255,255,255,.55);border-color:#c3d8e9;
 }
-#treePage .tree-controls,#triePage .trie-controls {display:flex;flex-direction:column;gap:14px}
+#hashTablePage .hash-table-controls,#hashTablePage .hash-table-stage {margin:0;background:rgba(255,255,255,.55);border-color:#c3d8e9}
+#treePage .tree-controls,#triePage .trie-controls,#hashTablePage .hash-table-controls {display:flex;flex-direction:column;gap:14px}
 #treePage .tree-controls h2,#triePage .trie-controls h2 {font-size:clamp(21px,2.2vw,28px);color:#17213c}
-#treePage .tree-controls p:not(.eyebrow),#triePage .trie-controls p:not(.eyebrow) {margin-top:5px;color:#536579}
+#treePage .tree-controls p:not(.eyebrow),#triePage .trie-controls p:not(.eyebrow),#hashTablePage .hash-table-controls p:not(.eyebrow) {margin-top:5px;color:#536579}
 #treePage .tree-input-row,#triePage .trie-input-row {display:flex;flex-wrap:wrap;align-items:end;gap:9px}
 #treePage .tree-input-row label,#triePage .trie-input-row label {min-width:120px}
-#treePage .tree-input-row input,#triePage .trie-input-row input {
+#treePage .tree-input-row input,#triePage .trie-input-row input,#hashTablePage .hash-table-input-row input {
   display:block;width:100%;margin-top:5px;padding:9px 10px;
   border:1px solid #bbd0e4;border-radius:8px;background:#f3f7fc;color:#17213c;font:inherit;
 }
 #treePage .tree-input-row label {flex:0 1 170px}
 #triePage .trie-input-row label {flex:1 1 220px}
+#hashTablePage .hash-table-input-row {display:flex;flex-wrap:wrap;align-items:end;gap:9px}
+#hashTablePage .hash-table-input-row label {min-width:120px}
+#hashTablePage .hash-table-input-row label:first-child {flex:1 1 180px}
+#hashTablePage .hash-table-input-row label:nth-child(2) {flex:0 1 130px}
+#hashTablePage .hash-table-controls h2 {font-size:clamp(21px,2.2vw,28px);color:#17213c}
 #treePage .tree-stage,#triePage .trie-stage {min-height:320px}
+#hashTablePage .hash-table-stage {min-height:320px}
 #treePage .tree-visual,#triePage .trie-visual {
   min-height:240px;overflow:auto;padding:22px;
   border:1px solid #c5d9e9;border-radius:12px;background:#eaf3fa;
@@ -1566,10 +1576,37 @@ body:has(#triePage:not([hidden])) .app > header {display:none}
 #triePage .trie-children::before {position:absolute;top:0;left:20px;right:20px;border-top:1px solid #68aaa5;content:""}
 #triePage .trie-children>.trie-branch {position:relative}
 #triePage .trie-children>.trie-branch::before {position:absolute;top:0;left:50%;height:20px;border-left:1px solid #68aaa5;content:""}
+#hashTablePage .hash-table-formula {
+  width:max-content;max-width:100%;margin:14px 0 0;padding:7px 11px;border-radius:8px;
+  background:#e3f2f0;color:#286f70;font:700 13px ui-monospace,Consolas,monospace;
+}
+#hashTablePage .hash-table-visual {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:9px;
+  margin-top:12px;padding:14px;border:1px solid #c5d9e9;border-radius:12px;background:#eaf3fa;
+}
+#hashTablePage .hash-slot {
+  display:flex;min-height:104px;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 6px;border:1px solid #c5d9e9;border-radius:10px;background:#f7fbff;color:#172b47;
+  transition:transform .16s,border-color .16s,background .16s,box-shadow .16s;
+}
+#hashTablePage .hash-slot-index {font-size:9px;letter-spacing:.04em;color:#71849a;font-weight:800}
+#hashTablePage .hash-slot-value {display:grid;place-items:center;min-width:44px;min-height:36px;padding:0 5px;border-radius:8px;background:#e5edf5;font-size:16px;overflow-wrap:anywhere}
+#hashTablePage .hash-slot-state {font-size:10px;color:#7a8ca0}
+#hashTablePage .hash-slot.is-occupied .hash-slot-value {background:#c7eee7;color:#205d58}
+#hashTablePage .hash-slot.is-deleted .hash-slot-value {background:#f1e5d9;color:#8a6846;font-size:10px}
+#hashTablePage .hash-slot.is-probed {border-color:#73aaa6;background:#e4f6f2}
+#hashTablePage .hash-slot.is-inserted {transform:translateY(-3px);border-color:#3eaa93;background:#d1f0e6;box-shadow:0 4px 12px #2d8c7840}
+#hashTablePage .hash-slot.is-found {transform:translateY(-3px);border-color:#d99528;background:#fff0cc;box-shadow:0 4px 12px #d9952840}
+#hashTablePage .hash-slot.is-deleted-target {border-color:#c38456;background:#f7e9dd}
+#hashTablePage .hash-slot.is-deleted-target .hash-slot-value {background:#edd6c0}
+#hashTablePage .hash-table-stage .structure-hint {font-size:13px;color:#536579;margin:12px 0 0}
+#hashTablePage button:disabled {opacity:.45}
 @media(max-width:600px) {
   #treePage .tree-visual,#triePage .trie-visual {min-height:210px;padding:14px}
   #treePage .tree-canvas {justify-content:flex-start}
   #treePage .tree-input-row label {flex:1 1 100%}
+  #hashTablePage .hash-table-visual {grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;padding:9px}
+  #hashTablePage .hash-slot {min-height:92px}
 }
 @media(prefers-reduced-motion:reduce) {
   #treePage *,#triePage * {scroll-behavior:auto!important}

@@ -26,6 +26,10 @@ Open Algorithm Race from the home page to run two sorting algorithms on identica
 
 Each sorting and searching visualizer shows pseudocode with the current operation highlighted, plus JavaScript, C, and Java reference functions. Enter 2–160 whole numbers from 0 to 100 in the custom array field. Ordered searches sort the supplied values before searching.
 
+## Graph algorithms
+
+Open Graph Algorithms from the home page to step through breadth-first search, depth-first search, or Dijkstra’s algorithm on an eight-node weighted network. Choose the start node and watch the frontier, visit order, edge checks, and shortest distances.
+
 ## Interactive Quiz
 
 Predict the next pair of positions for sorting algorithms, or the next position checked for searching algorithms. Answers include immediate feedback and a score.
@@ -46,6 +50,7 @@ node --test sorts.test.js searches.test.js race.test.js learning.test.js
 - `sorts.js` — sorting algorithm generators
 - `searches.js` — searching algorithm generators
 - `race-engine.js` and `race.js` — race state and interface
+- `graph-engine.js` and `graph.js` — graph algorithms and visualizer
 - `learning.js` — pseudocode and custom-array validation
 - `algorithm-code.js`, `algorithm-code-c.js`, and `algorithm-code-java.js` — reference functions in JavaScript, C, and Java
 - `algohive-logo.svg` — AlgoHive logo

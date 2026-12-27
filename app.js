@@ -301,26 +301,31 @@ function route(){
   const id=location.hash.startsWith('#/')?location.hash.slice(2):'';
   const racing=id==='race';
   const quizzing=id==='quiz';
+  const graphing=id==='graph';
   const item=algorithms.find(s=>s.id===id);
-  $('homePage').hidden=!!item||racing||quizzing;
+  $('homePage').hidden=!!item||racing||quizzing||graphing;
   $('workspace').hidden=!item;
   $('racePage').hidden=!racing;
   $('quizPage').hidden=!quizzing;
-  if(quizzing){
-    pause();AlgoHiveRace.hide();AlgoHiveQuiz.show();
+  $('graphPage').hidden=!graphing;
+  if(graphing){
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.show();
+    document.title='Graph Algorithms | AlgoHive';
+  }else if(quizzing){
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveQuiz.show();
     document.title='Interactive Quiz | AlgoHive';
   }else if(racing){
-    pause();AlgoHiveRace.show();
+    pause();AlgoHiveGraphUI.hide();AlgoHiveRace.show();
     document.title='Algorithm Race | AlgoHive';
   }else if(item){
-    AlgoHiveRace.hide();
+    AlgoHiveGraphUI.hide();AlgoHiveRace.hide();
     if(algorithm.value!==item.id){
       algorithm.value=item.id;
       algorithm.dispatchEvent(new Event('change'));
     }
     document.title=item.name+' | AlgoHive';
   }else{
-    AlgoHiveRace.hide();pause();
+    AlgoHiveGraphUI.hide();AlgoHiveRace.hide();pause();
     document.title='AlgoHive — Sorting and searching algorithms';
   }
   window.scrollTo(0,0);

@@ -1214,3 +1214,74 @@ body:has(#racePage:not([hidden])) .app > header {display:none}
   #quizPage .quiz-array {grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:5px;padding:9px}
   #quizPage .quiz-tile {min-height:54px}
 }
+
+body:has(#graphPage:not([hidden])) .site-backdrop {
+  display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+body:has(#graphPage:not([hidden])) .app {
+  position:relative;z-index:1;width:100%;max-width:1600px;
+  padding:clamp(16px,3vw,44px) clamp(16px,4vw,72px);
+}
+body:has(#graphPage:not([hidden])) .app > header {display:none}
+#graphPage {display:flex;flex-direction:column;gap:14px}
+#graphPage .graph-config,#graphPage .graph-stage {
+  margin:0;background:rgba(255,255,255,.55);border-color:#c3d8e9;
+}
+#graphPage .graph-config {display:flex;flex-direction:column;gap:12px}
+#graphPage .graph-config h2 {font-size:clamp(20px,2.2vw,27px);color:#17213c}
+#graphPage .graph-config>div:first-child>p:not(.eyebrow) {color:#536579;margin-top:4px}
+#graphPage .graph-config .choice-list {gap:7px}
+#graphPage .graph-config .choice-list button[aria-pressed="true"] {
+  background:#d6efeb;border-color:#70bcb3;color:#205d58;
+}
+#graphPage .graph-source-label {max-width:180px}
+#graphPage .graph-source-label select {
+  background:#f3f7fc;color:#17213c;border-color:#bbd0e4;
+}
+#graphPage .graph-config .actions {margin:0}
+#graphPage .graph-status {
+  margin:0;padding:11px 15px;border-radius:10px;
+  border:1px solid #a8d5cf;background:#def5f2;color:#245b5c;font-weight:700;
+}
+#graphPage .graph-stage-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#graphPage .graph-stage-head h2 {color:#17213c;font-size:clamp(20px,2.3vw,28px)}
+#graphPage .graph-stage-head span {font-size:13px;color:#286f70;font-weight:700}
+#graphPage .graph-layout {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,.7fr);gap:16px;margin-top:12px}
+#graphPage .graph-canvas-wrap {
+  min-width:0;overflow:auto;border:1px solid #c5d9e9;border-radius:14px;
+  background-color:#eaf3fa;
+  background-image:linear-gradient(#d5e4f044 1px,transparent 1px),linear-gradient(90deg,#d5e4f044 1px,transparent 1px);
+  background-size:32px 32px;
+}
+#graphPage #graphCanvas {display:block;width:100%;min-width:540px;height:auto}
+#graphPage .graph-edge line {stroke:#94aac0;stroke-width:3;transition:stroke .15s ease,stroke-width .15s ease}
+#graphPage .graph-edge text {fill:#52687e;font-size:14px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#eaf3fa;stroke-width:5px;stroke-linejoin:round}
+#graphPage .graph-edge.active line {stroke:#27a99d;stroke-width:5}
+#graphPage .graph-edge.path line {stroke:#61aa82;stroke-width:5}
+#graphPage .graph-node circle {fill:#f5f9fd;stroke:#98b1c8;stroke-width:3;transition:fill .15s ease,stroke .15s ease}
+#graphPage .graph-node text {fill:#263b53;font-size:18px;font-weight:750;text-anchor:middle;pointer-events:none}
+#graphPage .graph-node.current circle {fill:#a5e9df;stroke:#249e94}
+#graphPage .graph-node.frontier circle {fill:#ffcf85;stroke:#d49b43}
+#graphPage .graph-node.visited circle {fill:#b5e7cd;stroke:#66a780}
+#graphPage .graph-node.path circle {fill:#b8d9ff;stroke:#5b8ac0}
+#graphPage .graph-side {display:flex;flex-direction:column;gap:12px}
+#graphPage .graph-side>div,#graphPage #graphFrontierCard {
+  padding:12px;border:1px solid #d0dfec;border-radius:11px;background:#f2f7fb;
+}
+#graphPage .graph-side h3 {font-size:13px;color:#536579;margin:0 0 6px}
+#graphPage #graphExplanation {color:#172b47;line-height:1.5;margin:0}
+#graphPage .graph-values {font-size:14px;font-weight:650;color:#245b5c;line-height:1.5;overflow-wrap:anywhere}
+#graphPage .graph-distances {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#graphPage .distance-chip {display:flex;justify-content:space-between;gap:5px;padding:5px 7px;border-radius:6px;background:#e3edf7;color:#536579;font-size:11px}
+#graphPage .distance-chip strong {color:#172b47}
+#graphPage .distance-chip.current {background:#bcebe3}
+#graphPage .graph-legend {margin:0}
+#graphPage .graph-legend i.normal {background:#f5f9fd;border:1px solid #98b1c8}
+#graphPage .graph-legend i.active {background:#a5e9df}
+#graphPage .graph-legend i.write {background:#ffcf85}
+#graphPage .graph-legend i.done {background:#b5e7cd}
+@media(max-width:760px) {
+  #graphPage .graph-layout {grid-template-columns:minmax(0,1fr)}
+  #graphPage .graph-canvas-wrap {max-height:390px}
+  #graphPage #graphCanvas {min-width:520px;width:100%}
+}

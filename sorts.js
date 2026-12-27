@@ -1,4 +1,4 @@
-const SortLab = (() => {
+const AlgoHive = (() => {
   const compare = (i,j,left,right) => ({type:'compare', indices:[i,j], operands:[left,right]});
   const write = (a,i,v) => { a[i]=v; return {type:'write',indices:[i],value:v}; };
   function* swap(a,i,j) {
@@ -144,5 +144,5 @@ const SortLab = (() => {
   ];
   return entries.map(([id,name,run,description,best,average,worst,space])=>({id,name,run,description,best,average,worst,space}));
 })();
-if(typeof module!=='undefined'&&module.exports)module.exports=SortLab;
+if(typeof module!=='undefined'&&module.exports)module.exports=AlgoHive;
 

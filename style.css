@@ -225,7 +225,7 @@ body:has(#homePage:not([hidden])) {
   height:0;
   pointer-events:none;
   transform:rotate(var(--angle)) translateX(var(--orbit-radius));
-  animation:sortlab-orbit var(--orbit-time) linear infinite;
+  animation:algohive-orbit var(--orbit-time) linear infinite;
 }
 #homePage .orbit-sphere::after {
   content:"";
@@ -237,7 +237,7 @@ body:has(#homePage:not([hidden])) {
   border-radius:50%;
   background:var(--sphere-color);
   box-shadow:0 0 7px var(--sphere-color),0 0 13px var(--sphere-color);
-  animation:sortlab-pulse 1.8s ease-in-out var(--pulse-delay) infinite;
+  animation:algohive-pulse 1.8s ease-in-out var(--pulse-delay) infinite;
 }
 #homePage .sphere-2 {--angle:95deg;--sphere-color:#ffb84d;--pulse-delay:-.45s;--orbit-time:15s}
 #homePage .sphere-3 {--angle:190deg;--pulse-delay:-.9s;--orbit-time:13s}
@@ -246,11 +246,11 @@ body:has(#homePage:not([hidden])) {
 #homePage .algorithm-card:focus-visible .orbit-sphere {
   animation-duration:calc(var(--orbit-time) / 2);
 }
-@keyframes sortlab-orbit {
+@keyframes algohive-orbit {
   from {transform:rotate(var(--angle)) translateX(var(--orbit-radius))}
   to {transform:rotate(calc(var(--angle) + 360deg)) translateX(var(--orbit-radius))}
 }
-@keyframes sortlab-pulse {
+@keyframes algohive-pulse {
   0%,100% {transform:scale(.72);opacity:.72}
   50% {transform:scale(1.22);opacity:1}
 }
@@ -943,3 +943,4 @@ body:has(#workspace:not([hidden])) .app > header {display:none}
   #workspace .controls .actions {gap:5px}
   #workspace .controls button {padding:8px 10px}
 }
+

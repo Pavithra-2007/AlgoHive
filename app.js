@@ -5,7 +5,7 @@ let counts={comparisons:0,writes:0,steps:0};
 let recent=[];
 let mergeNodes=new Map();
 const rangeKey=(lo,hi)=>lo+":"+hi;
-for(const item of SortLab){const opt=document.createElement('option');opt.value=item.id;opt.textContent=item.name;algorithm.append(opt);}
+for(const item of AlgoHive){const opt=document.createElement('option');opt.value=item.id;opt.textContent=item.name;algorithm.append(opt);}
 function makeChoices(select,containerId){
   const container=$(containerId);
   const buttons=Array.from(select.options,option=>{
@@ -22,7 +22,7 @@ function makeChoices(select,containerId){
   const sync=()=>buttons.forEach(({button,value})=>button.setAttribute('aria-pressed',String(select.value===value)));
   select.addEventListener('change',sync);sync();
 }
-for(const item of SortLab){
+for(const item of AlgoHive){
   const link=document.createElement('a');
   link.className='algorithm-card';link.href='#/'+item.id;
   const title=document.createElement('strong');title.textContent=item.name;
@@ -38,7 +38,7 @@ for(const item of SortLab){
   $('algorithmList').append(link);
 }
 makeChoices(pattern,'patternChoices');
-const current=()=>SortLab.find(s=>s.id===algorithm.value);
+const current=()=>AlgoHive.find(s=>s.id===algorithm.value);
 function makeArray(){
   const n=Number(size.value),mode=pattern.value;
   const sorted=Array.from({length:n},(_,i)=>Math.round(5+95*(i+1)/n));
@@ -217,7 +217,7 @@ speed.addEventListener('input',()=>{$('speedValue').textContent=speed.value+'%';
 details();fresh();
 function route(){
   const id=location.hash.startsWith('#/')?location.hash.slice(2):'';
-  const item=SortLab.find(s=>s.id===id);
+  const item=AlgoHive.find(s=>s.id===id);
   $('homePage').hidden=!!item;
   $('workspace').hidden=!item;
   if(item){
@@ -225,10 +225,10 @@ function route(){
       algorithm.value=item.id;
       algorithm.dispatchEvent(new Event('change'));
     }
-    document.title=item.name+' | Sort Lab';
+    document.title=item.name+' | AlgoHive';
   }else{
     pause();
-    document.title='Sort Lab — Sorting algorithms';
+    document.title='AlgoHive — Sorting algorithms';
   }
   window.scrollTo(0,0);
 }

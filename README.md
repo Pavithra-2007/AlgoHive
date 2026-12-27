@@ -22,12 +22,16 @@ Linear, binary, jump, exponential, and interpolation search are included. Choose
 
 Open Algorithm Race from the home page to run two sorting algorithms on identical input. Start, pause, or advance one round at a time. Each lane tracks comparisons, writes, and visualized steps. Results compare step counts, including split and merge events, rather than wall-clock time.
 
+## Code walkthrough and custom arrays
+
+Each sorting and searching visualizer shows pseudocode with the current operation highlighted. Enter 2–160 whole numbers from 0 to 100 in the custom array field. Ordered searches sort the supplied values before searching.
+
 ## Tests
 
 With Node.js installed, run:
 
 ```sh
-node --test sorts.test.js searches.test.js race.test.js
+node --test sorts.test.js searches.test.js race.test.js learning.test.js
 ```
 
 ## Project files
@@ -38,6 +42,7 @@ node --test sorts.test.js searches.test.js race.test.js
 - `sorts.js` — sorting algorithm generators
 - `searches.js` — searching algorithm generators
 - `race-engine.js` and `race.js` — race state and interface
+- `learning.js` — pseudocode and custom-array validation
 - `algohive-logo.svg` — AlgoHive logo
 
 The site is static and can be hosted directly from the repository root.

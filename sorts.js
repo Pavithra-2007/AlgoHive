@@ -1,9 +1,10 @@
 const AlgoHive = (() => {
   const compare = (i,j,left,right) => ({type:'compare', indices:[i,j], operands:[left,right]});
   const write = (a,i,v) => { a[i]=v; return {type:'write',indices:[i],value:v}; };
+  function* at(iterator,line) { for(const event of iterator)yield {...event,line}; }
   function* swap(a,i,j) {
     if(i===j) return;
-    const v=a[i]; yield write(a,i,a[j]); yield write(a,j,v);
+    const v=a[i]; yield write(a,i,a[j]); yield {...write(a,j,v),line:4};
   }
   function* bubble(a) {
     for(let end=a.length-1;end>0;end--) {
@@ -23,7 +24,7 @@ const AlgoHive = (() => {
     for(let i=1;i<a.length;i++){
       const v=a[i];let j=i-1;
       while(j>=0){yield compare(j,i,a[j],v);if(a[j]<=v)break;yield write(a,j+1,a[j]);j--;}
-      if(j+1!==i)yield write(a,j+1,v);
+      if(j+1!==i)yield {...write(a,j+1,v),line:4};
     }
   }
   function* quick(a) {
@@ -31,10 +32,10 @@ const AlgoHive = (() => {
     while(stack.length){
       const [lo,hi]=stack.pop();if(lo>=hi)continue;
       const mid=Math.floor((lo+hi)/2);
-      yield* swap(a,mid,hi);
+      yield* at(swap(a,mid,hi),3);
       const pivot=a[hi];let p=lo;
-      for(let j=lo;j<hi;j++){yield compare(j,hi,a[j],a[hi]);if(a[j]<pivot){yield* swap(a,p,j);p++;}}
-      yield* swap(a,p,hi);
+      for(let j=lo;j<hi;j++){yield compare(j,hi,a[j],a[hi]);if(a[j]<pivot){yield* at(swap(a,p,j),5);p++;}}
+      yield* at(swap(a,p,hi),6);
       stack.push([p+1,hi],[lo,p-1]);
     }
   }
@@ -54,15 +55,15 @@ const AlgoHive = (() => {
         yield {...compare(lo+i,mid+j,left[i],right[j]),merge:state('compare')};
         const value=left[i]<=right[j]?left[i++]:right[j++];
         output.push(value);
-        yield {...write(a,k++,value),merge:state('write')};
+        yield {...write(a,k++,value),line:7,merge:state('write')};
       }
       while(i<left.length){
         const value=left[i++];output.push(value);
-        yield {...write(a,k++,value),merge:state('write')};
+        yield {...write(a,k++,value),line:7,merge:state('write')};
       }
       while(j<right.length){
         const value=right[j++];output.push(value);
-        yield {...write(a,k++,value),merge:state('write')};
+        yield {...write(a,k++,value),line:7,merge:state('write')};
       }
     }
     yield* visit(0,a.length);
@@ -78,7 +79,7 @@ const AlgoHive = (() => {
       }
     }
     for(let i=Math.floor(a.length/2)-1;i>=0;i--)yield* sift(a.length,i);
-    for(let n=a.length-1;n>0;n--){yield* swap(a,0,n);yield* sift(n,0);}
+    for(let n=a.length-1;n>0;n--){yield* at(swap(a,0,n),2);yield* sift(n,0);}
   }
   function* shell(a) {
     for(let gap=Math.floor(a.length/2);gap>0;gap=Math.floor(gap/2)){

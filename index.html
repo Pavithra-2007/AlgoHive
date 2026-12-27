@@ -150,6 +150,7 @@
 <fieldset class="choice-group pattern-group"><legend>Input pattern</legend>
 <select id="pattern" hidden aria-hidden="true" tabindex="-1"><option value="random">Random</option><option value="nearly">Nearly sorted</option><option value="reverse">Reverse sorted</option><option value="few">Few unique values</option><option value="sorted">Sorted</option></select>
 <div id="patternChoices" class="choice-list"></div></fieldset>
+<form id="customForm" class="custom-array"><label for="customValues">Custom array</label><div><input id="customValues" type="text" placeholder="e.g. 8, 3, 6, 1, 9" autocomplete="off"><button type="submit">Apply array</button></div><p id="customStatus" role="status">Enter 2–160 whole numbers from 0 to 100.</p></form>
 <label id="targetControl" hidden>Search target <input id="target" type="number" min="0" max="100" value="50"></label>
 <p id="sortedNote" class="sorted-note" hidden>This search requires a sorted array.</p>
 <label>Array size <output id="sizeValue">10</output><input id="size" type="range" min="10" max="160" value="10"></label>
@@ -166,6 +167,7 @@
 <div class="buffer-row"><span>Merged output</span><div id="outputBuffer" class="buffer"></div></div>
 <p id="mergeHint">Start or step forward to split the array.</p>
 </section>
+    <section id="walkthrough" class="walkthrough panel" aria-label="Code walkthrough"><div class="guide-heading"><div><p class="eyebrow">LEARN</p><h2>Code walkthrough</h2></div><span id="codeState">Ready</span></div><p class="code-caption">Pseudocode highlights the operation shown in the visualization.</p><ol id="codeLines"></ol></section>
     <section class="step-guide" aria-label="Step explanation"><div class="guide-heading"><p class="eyebrow">STEP EXPLANATION</p><span id="stepNumber">Step 0</span></div><p id="stepExplanation" aria-live="polite">Ready. Press Step to perform one operation.</p><div class="recent-operations"><p>Recent operations</p><ol id="history"></ol></div></section>
     <div class="stats"><div><span>Comparisons</span><strong id="comparisons">0</strong></div><div><span>Writes</span><strong id="writes">0</strong></div><div><span>Steps</span><strong id="steps">0</strong></div></div>
   </div>
@@ -173,6 +175,6 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="app.js"></script>
 </body></html>
 

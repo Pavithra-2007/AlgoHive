@@ -78,12 +78,32 @@ function render(event){
   $('steps').textContent=counts.steps.toLocaleString();
   updateGuide();
   renderMerge(event);
+  renderWalkthrough(event);
 }
 function buildTiles(){
   const frag=document.createDocumentFragment();
   for(let i=0;i<values.length;i++){const tile=document.createElement('div');tile.className='number-tile';tile.setAttribute('role','listitem');const label=document.createElement('span');label.className='bar-value';tile.append(label);frag.append(tile);}
   $('numberGrid').classList.toggle('dense',values.length>60);
   $('numberGrid').replaceChildren(frag);
+}
+let displayedGuide=null;
+function renderWalkthrough(event){
+  const guide=AlgoHiveLearning.guides[current().id];
+  if(!guide)return;
+  if(displayedGuide!==current().id){
+    $('codeLines').replaceChildren(...guide[0].map(line=>{
+      const li=document.createElement('li');
+      const code=document.createElement('code');code.textContent=line;li.append(code);return li;
+    }));
+    displayedGuide=current().id;
+  }
+  const active=!finished&&event?(event.line??guide[1][event.type]):undefined;
+  Array.from($('codeLines').children).forEach((line,i)=>{
+    line.classList.toggle('current-line',i===active);
+    if(i===active)line.setAttribute('aria-current','step');
+    else line.removeAttribute('aria-current');
+  });
+  $('codeState').textContent=finished?'Complete':active!==undefined?'Line '+(active+1):'Ready';
 }
 function renderMerge(event){
   const view=$('mergeView');
@@ -174,7 +194,12 @@ function reset(){
   pause();values=original.slice();foundIndex=-1;iterator=current().run(values,Number($('target').value));finished=false;
   counts={comparisons:0,writes:0,steps:0};recent=[];mergeNodes=new Map([[rangeKey(0,values.length),values.slice()]]);buildTiles();render();updateGuide();controls();
 }
-function fresh(){original=makeArray();if(isSearch())$('target').value=original[Math.floor(original.length/2)];reset();}
+function fresh(){
+  original=makeArray();
+  $('customStatus').textContent='Enter 2–160 whole numbers from 0 to 100.';
+  if(isSearch())$('target').value=original[Math.floor(original.length/2)];
+  reset();
+}
 function details(){
   const s=current();$('stageTitle').textContent=s.name;$('detailPageTitle').textContent=s.name;
   $('workspace').classList.toggle('search-mode',isSearch());
@@ -242,6 +267,19 @@ $('target').addEventListener('change',()=>{if($('target').value==='')$('target')
 pattern.addEventListener('change',fresh);
 size.addEventListener('input',()=>{$('sizeValue').textContent=size.value;fresh();});
 speed.addEventListener('input',()=>{$('speedValue').textContent=speed.value+'%';});
+$('customForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  try{
+    let values=AlgoHiveLearning.parseArray($('customValues').value);
+    if(isSearch()&&current().sorted)values=values.slice().sort((a,b)=>a-b);
+    original=values;
+    size.value=String(values.length);$('sizeValue').textContent=size.value;
+    $('customStatus').textContent=isSearch()&&current().sorted?'Custom array applied and sorted for this search.':'Custom array applied.';
+    reset();
+  }catch(error){
+    $('customStatus').textContent=error.message;
+  }
+});
 details();fresh();
 function route(){
   const id=location.hash.startsWith('#/')?location.hash.slice(2):'';

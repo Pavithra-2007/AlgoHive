@@ -1105,3 +1105,34 @@ body:has(#racePage:not([hidden])) .app > header {display:none}
 @media (max-width:760px) {
   #racePage .race-array {max-height:230px}
 }
+
+/* Custom input and code walkthrough */
+#workspace .custom-array {
+  flex:1 0 100%;
+  padding:12px;
+  border:1px solid #c9dceb;
+  border-radius:10px;
+  background:rgba(234,242,250,.65);
+}
+#workspace .custom-array>label {font-weight:700;color:#294b54}
+#workspace .custom-array>div {display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}
+#workspace .custom-array input {
+  flex:1 1 220px;min-width:0;padding:8px 10px;
+  border:1px solid #bbd0e4;border-radius:8px;background:#f3f7fc;color:#17213c;font:inherit;
+}
+#workspace .custom-array p {font-size:12px;color:#536579}
+#workspace .walkthrough {grid-row:span 2}
+#workspace .walkthrough h2 {font-size:21px;color:#17213c}
+#workspace .code-caption {font-size:12px;color:#536579;margin:8px 0 12px}
+#workspace #codeState {font-size:12px;color:#286f70;font-weight:700}
+#workspace #codeLines {
+  margin:0;padding:10px 10px 10px 38px;
+  background:#e6eff8;border:1px solid #c9dceb;border-radius:9px;
+  font:13px/1.6 ui-monospace,Consolas,monospace;color:#29405c;
+}
+#workspace #codeLines li {padding:2px 6px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+#workspace #codeLines li.current-line {background:#bcebe3;color:#164d48;font-weight:700}
+#workspace #codeLines code {font:inherit}
+@media (max-width:760px) {
+  #workspace .walkthrough {grid-row:auto}
+}

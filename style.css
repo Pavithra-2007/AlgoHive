@@ -944,3 +944,22 @@ body:has(#workspace:not([hidden])) .app > header {display:none}
   #workspace .controls button {padding:8px 10px}
 }
 
+
+#homePage .search-heading {text-align:center;margin:32px 0 8px}
+#homePage .search-heading h2 {color:#17213c;font-size:clamp(26px,3.5vw,42px)}
+#workspace .search-mode .number-tile.excluded,
+#workspace.search-mode .number-tile.excluded {opacity:.32}
+#workspace.search-mode .number-tile.done {background:#4baa82}
+#workspace.search-mode .stats>div:nth-child(2) {display:none}
+#workspace #target {
+  display:block;
+  width:100%;
+  margin-top:6px;
+  padding:8px 10px;
+  border:1px solid #bbd0e4;
+  border-radius:8px;
+  color:#17213c;
+  background:#f3f7fc;
+  font:inherit;
+}
+.sorted-note {color:#536579;font-size:13px}

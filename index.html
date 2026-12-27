@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlgoHive — Sorting Visualizer</title>
+<title>AlgoHive — Algorithm Visualizer</title>
 <link rel="icon" type="image/svg+xml" href="algohive-logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -69,9 +69,9 @@
   </svg>
 </div>
 <main class="app">
-<header><div class="brand"><img class="brand-logo" src="algohive-logo.svg" alt=""><div><h1 class="wordmark">AlgoHive</h1></div></div><span class="badge">Sorting visualizer</span></header>
+<header><div class="brand"><img class="brand-logo" src="algohive-logo.svg" alt=""><div><h1 class="wordmark">AlgoHive</h1></div></div><span class="badge">Algorithm visualizer</span></header>
 <select id="algorithm" hidden aria-hidden="true" tabindex="-1"></select>
-<section id="homePage" aria-label="Sorting algorithms">
+<section id="homePage" aria-label="Sorting and searching algorithms">
 <div class="home-heading">
 <svg class="heading-effects" viewBox="0 0 480 130" aria-hidden="true" focusable="false">
   <g class="splash-ripples">
@@ -99,6 +99,8 @@
 <p class="eyebrow">EXPLORE</p><h2>Sorting algorithms</h2>
 </div>
 <div id="algorithmList" class="algorithm-list"></div>
+<div class="search-heading"><p class="eyebrow">EXPLORE</p><h2>Searching algorithms</h2></div>
+<div id="searchList" class="algorithm-list"></div>
 </section>
 <div id="workspace" hidden>
   <div class="detail-header">
@@ -116,6 +118,8 @@
 <fieldset class="choice-group pattern-group"><legend>Input pattern</legend>
 <select id="pattern" hidden aria-hidden="true" tabindex="-1"><option value="random">Random</option><option value="nearly">Nearly sorted</option><option value="reverse">Reverse sorted</option><option value="few">Few unique values</option><option value="sorted">Sorted</option></select>
 <div id="patternChoices" class="choice-list"></div></fieldset>
+<label id="targetControl" hidden>Search target <input id="target" type="number" min="0" max="100" value="50"></label>
+<p id="sortedNote" class="sorted-note" hidden>This search requires a sorted array.</p>
 <label>Array size <output id="sizeValue">10</output><input id="size" type="range" min="10" max="160" value="10"></label>
 <label>Speed <output id="speedValue">5%</output><input id="speed" type="range" min="1" max="100" value="5"></label>
 </section>
@@ -137,6 +141,6 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="app.js"></script>
 </body></html>
 

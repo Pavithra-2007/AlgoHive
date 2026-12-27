@@ -3,9 +3,13 @@ const algorithm=$('algorithm'),pattern=$('pattern'),size=$('size'),speed=$('spee
 let original=[],values=[],iterator=null,playing=false,finished=false,frame=0,last=0;
 let counts={comparisons:0,writes:0,steps:0};
 let recent=[];
+let foundIndex=-1;
+let previousKind="sort";
+const algorithms=[...AlgoHive,...AlgoHiveSearch];
+const isSearch=()=>current()?.kind==="search";
 let mergeNodes=new Map();
 const rangeKey=(lo,hi)=>lo+":"+hi;
-for(const item of AlgoHive){const opt=document.createElement('option');opt.value=item.id;opt.textContent=item.name;algorithm.append(opt);}
+for(const item of algorithms){const opt=document.createElement('option');opt.value=item.id;opt.textContent=item.name;algorithm.append(opt);}
 function makeChoices(select,containerId){
   const container=$(containerId);
   const buttons=Array.from(select.options,option=>{
@@ -22,7 +26,7 @@ function makeChoices(select,containerId){
   const sync=()=>buttons.forEach(({button,value})=>button.setAttribute('aria-pressed',String(select.value===value)));
   select.addEventListener('change',sync);sync();
 }
-for(const item of AlgoHive){
+function addCard(item,list){
   const link=document.createElement('a');
   link.className='algorithm-card';link.href='#/'+item.id;
   const title=document.createElement('strong');title.textContent=item.name;
@@ -35,12 +39,14 @@ for(const item of AlgoHive){
       <path class="hex-sphere hex-teal" pathLength="100" d="M12 110 L66 16.4693 L174 16.4693 L228 110 L174 203.5307 L66 203.5307 Z"/>
       <path class="hex-sphere hex-amber" pathLength="100" d="M12 110 L66 16.4693 L174 16.4693 L228 110 L174 203.5307 L66 203.5307 Z"/>
     </svg>`);
-  $('algorithmList').append(link);
+  $(list).append(link);
 }
+for(const item of AlgoHive)addCard(item,'algorithmList');
+for(const item of AlgoHiveSearch)addCard(item,'searchList');
 makeChoices(pattern,'patternChoices');
-const current=()=>AlgoHive.find(s=>s.id===algorithm.value);
+const current=()=>algorithms.find(s=>s.id===algorithm.value);
 function makeArray(){
-  const n=Number(size.value),mode=pattern.value;
+  const n=Number(size.value),mode=isSearch()&&current().sorted?'sorted':pattern.value;
   const sorted=Array.from({length:n},(_,i)=>Math.round(5+95*(i+1)/n));
   if(mode==='sorted')return sorted;
   if(mode==='reverse')return sorted.reverse();
@@ -59,7 +65,13 @@ function render(event){
     el.firstElementChild.textContent=String(values[i]);
     el.style.setProperty('--value', values[i]);
     const highlighted=event&&event.indices.includes(i);
-    el.className='number-tile'+(finished?' done':highlighted?(event.type==='write'?' write':' active'):'');
+    if(isSearch()){
+      const matched=i===foundIndex;
+      const excluded=event?.search&&event.lo!==undefined&&(i<event.lo||i>event.hi);
+      el.className='number-tile'+(matched?' done':highlighted?' active':excluded?' excluded':'');
+    }else{
+      el.className='number-tile'+(finished?' done':highlighted?(event.type==='write'?' write':' active'):'');
+    }
   }
   $('comparisons').textContent=counts.comparisons.toLocaleString();
   $('writes').textContent=counts.writes.toLocaleString();
@@ -127,6 +139,11 @@ function renderMerge(event){
 }
 function explain(event){
   const positions=event.indices.map(i=>i+1);
+  if(event.search){
+    if(event.type==='found')return 'Target '+event.target+' found at position '+positions[0]+'.';
+    if(event.type==='miss')return 'Target '+event.target+' was not found.';
+    return 'Compare '+event.value+' at position '+positions[0]+' with target '+event.target+'.';
+  }
   if(event.type==='split')return 'Split positions '+(event.merge.lo+1)+'–'+event.merge.hi+' into two halves.';
   if(event.type==='merge')return 'Merge the sorted halves from positions '+(event.merge.lo+1)+'–'+event.merge.hi+'.';
   if(event.type==='write')return 'Write '+event.value+' to position '+positions[0]+'.';
@@ -136,7 +153,7 @@ function explain(event){
 }
 function updateGuide(){
   $('stepNumber').textContent='Step '+counts.steps.toLocaleString();
-  $('stepExplanation').textContent=finished?'Sorting complete. All values are in ascending order.':recent.length?recent[recent.length-1].text:'Ready. Press Step to perform one operation.';
+  $('stepExplanation').textContent=finished?(isSearch()?(foundIndex>=0?'Target found at position '+(foundIndex+1)+'.':'Target not found.'):'Sorting complete. All values are in ascending order.'):recent.length?recent[recent.length-1].text:'Ready. Press Step to perform one operation.';
   const items=recent.map(entry=>{
     const li=document.createElement('li');
     li.textContent='Step '+entry.number.toLocaleString()+' · '+entry.text;
@@ -150,16 +167,21 @@ function controls(){
   $('pause').disabled=!playing;
   $('step').disabled=playing||finished;
   $('previous').disabled=playing||counts.steps===0;
-  $('status').textContent=finished?'Complete':playing?'Sorting':counts.steps?'Paused':'Ready';
+  $('status').textContent=finished?(isSearch()?(foundIndex>=0?'Found':'Not found'):'Complete'):playing?(isSearch()?'Searching':'Sorting'):counts.steps?'Paused':'Ready';
 }
 function pause(){playing=false;cancelAnimationFrame(frame);last=0;controls();}
 function reset(){
-  pause();values=original.slice();iterator=current().run(values);finished=false;
+  pause();values=original.slice();foundIndex=-1;iterator=current().run(values,Number($('target').value));finished=false;
   counts={comparisons:0,writes:0,steps:0};recent=[];mergeNodes=new Map([[rangeKey(0,values.length),values.slice()]]);buildTiles();render();updateGuide();controls();
 }
-function fresh(){original=makeArray();reset();}
+function fresh(){original=makeArray();if(isSearch())$('target').value=original[Math.floor(original.length/2)];reset();}
 function details(){
   const s=current();$('stageTitle').textContent=s.name;$('detailPageTitle').textContent=s.name;
+  $('workspace').classList.toggle('search-mode',isSearch());
+  document.querySelector('#workspace .stage').setAttribute('aria-label',isSearch()?'Searching visualization':'Sorting visualization');
+  $('targetControl').hidden=!isSearch();
+  $('sortedNote').hidden=!(isSearch()&&s.sorted);
+  document.querySelector('.pattern-group').hidden=!!(isSearch()&&s.sorted);
   $('description').textContent=s.description;
   for(const key of ['best','average','worst','space'])$(key).textContent=s[key];
 }
@@ -168,6 +190,7 @@ function advance(){
   const result=iterator.next();
   if(result.done){finished=true;playing=false;controls();return null;}
   const e=result.value;counts.steps++;
+  if(e.search&&e.type==='found')foundIndex=e.indices[0];
   if(e.merge){
     const {lo,mid,hi,phase,output}=e.merge;
     if(phase==="split"){
@@ -210,14 +233,19 @@ $('previous').addEventListener('click',()=>{
 });
 $('reset').addEventListener('click',reset);
 $('shuffle').addEventListener('click',fresh);
-algorithm.addEventListener('change',()=>{details();reset();});
+algorithm.addEventListener('change',()=>{
+  const kind=isSearch()?'search':'sort', changed=kind!==previousKind;
+  previousKind=kind;details();
+  if(isSearch()||changed)fresh();else reset();
+});
+$('target').addEventListener('change',()=>{if($('target').value==='')$('target').value=50;reset();});
 pattern.addEventListener('change',fresh);
 size.addEventListener('input',()=>{$('sizeValue').textContent=size.value;fresh();});
 speed.addEventListener('input',()=>{$('speedValue').textContent=speed.value+'%';});
 details();fresh();
 function route(){
   const id=location.hash.startsWith('#/')?location.hash.slice(2):'';
-  const item=AlgoHive.find(s=>s.id===id);
+  const item=algorithms.find(s=>s.id===id);
   $('homePage').hidden=!!item;
   $('workspace').hidden=!item;
   if(item){
@@ -228,7 +256,7 @@ function route(){
     document.title=item.name+' | AlgoHive';
   }else{
     pause();
-    document.title='AlgoHive — Sorting algorithms';
+    document.title='AlgoHive — Sorting and searching algorithms';
   }
   window.scrollTo(0,0);
 }

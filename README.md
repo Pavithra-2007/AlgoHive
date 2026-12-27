@@ -14,12 +14,16 @@ Quick, merge, heap, insertion, selection, bubble, shell, cocktail, comb, gnome, 
 
 The detail pages show the current array, operation explanations, and time and space complexity. Merge sort also shows its split tree and temporary arrays.
 
+## Searching algorithms
+
+Linear, binary, jump, exponential, and interpolation search are included. Choose a target and step through each probe. All except linear search use sorted input.
+
 ## Tests
 
 With Node.js installed, run:
 
 ```sh
-node --test sorts.test.js
+node --test sorts.test.js searches.test.js
 ```
 
 ## Project files
@@ -28,6 +32,7 @@ node --test sorts.test.js
 - `style.css` — responsive styling and animations
 - `app.js` — visualization and playback interface
 - `sorts.js` — sorting algorithm generators
+- `searches.js` — searching algorithm generators
 - `algohive-logo.svg` — AlgoHive logo
 
 The site is static and can be hosted directly from the repository root.

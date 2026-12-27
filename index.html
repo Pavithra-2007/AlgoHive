@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortLab — Sorting Visualizer</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-backdrop" aria-hidden="true">
+  <div class="backdrop-glows"></div>
+  <div class="backdrop-grid"></div>
+  <svg class="backdrop-hex backdrop-hex-left" viewBox="0 0 150 140" focusable="false">
+    <path d="M12 42 L34 4 L78 4 L100 42 L78 80 L34 80 Z M65 93 L86 56 L128 56 L149 93 L128 130 L86 130 Z M2 111 L18 83 L50 83 L66 111 L50 139 L18 139 Z"/>
+  </svg>
+  <svg class="backdrop-hex backdrop-hex-right" viewBox="0 0 150 140" focusable="false">
+    <path d="M12 42 L34 4 L78 4 L100 42 L78 80 L34 80 Z M65 93 L86 56 L128 56 L149 93 L128 130 L86 130 Z M2 111 L18 83 L50 83 L66 111 L50 139 L18 139 Z"/>
+  </svg>
+  <svg class="backdrop-bars" viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+  <rect x="5" y="98.0" width="17" height="12.0" rx="4" fill="#35ad9e"/>
+  <rect x="35" y="96.2" width="17" height="13.8" rx="4" fill="#35ad9e"/>
+  <rect x="65" y="94.4" width="17" height="15.6" rx="4" fill="#35ad9e"/>
+  <rect x="95" y="92.6" width="17" height="17.4" rx="4" fill="#35ad9e"/>
+  <rect x="125" y="90.8" width="17" height="19.2" rx="4" fill="#35ad9e"/>
+  <rect x="155" y="89.0" width="17" height="21.0" rx="4" fill="#35ad9e"/>
+  <rect x="185" y="87.2" width="17" height="22.8" rx="4" fill="#35ad9e"/>
+  <rect x="215" y="85.4" width="17" height="24.6" rx="4" fill="#ffb84d"/>
+  <rect x="245" y="83.6" width="17" height="26.4" rx="4" fill="#35ad9e"/>
+  <rect x="275" y="81.8" width="17" height="28.2" rx="4" fill="#35ad9e"/>
+  <rect x="305" y="80.0" width="17" height="30.0" rx="4" fill="#35ad9e"/>
+  <rect x="335" y="78.2" width="17" height="31.8" rx="4" fill="#35ad9e"/>
+  <rect x="365" y="76.4" width="17" height="33.6" rx="4" fill="#35ad9e"/>
+  <rect x="395" y="74.6" width="17" height="35.4" rx="4" fill="#35ad9e"/>
+  <rect x="425" y="72.8" width="17" height="37.2" rx="4" fill="#35ad9e"/>
+  <rect x="455" y="71.0" width="17" height="39.0" rx="4" fill="#ffb84d"/>
+  <rect x="485" y="69.2" width="17" height="40.8" rx="4" fill="#35ad9e"/>
+  <rect x="515" y="67.4" width="17" height="42.6" rx="4" fill="#35ad9e"/>
+  <rect x="545" y="65.6" width="17" height="44.4" rx="4" fill="#35ad9e"/>
+  <rect x="575" y="63.8" width="17" height="46.2" rx="4" fill="#35ad9e"/>
+  <rect x="605" y="62.0" width="17" height="48.0" rx="4" fill="#35ad9e"/>
+  <rect x="635" y="60.2" width="17" height="49.8" rx="4" fill="#35ad9e"/>
+  <rect x="665" y="58.4" width="17" height="51.6" rx="4" fill="#35ad9e"/>
+  <rect x="695" y="56.6" width="17" height="53.4" rx="4" fill="#ffb84d"/>
+  <rect x="725" y="54.8" width="17" height="55.2" rx="4" fill="#35ad9e"/>
+  <rect x="755" y="53.0" width="17" height="57.0" rx="4" fill="#35ad9e"/>
+  <rect x="785" y="51.2" width="17" height="58.8" rx="4" fill="#35ad9e"/>
+  <rect x="815" y="49.4" width="17" height="60.6" rx="4" fill="#35ad9e"/>
+  <rect x="845" y="47.6" width="17" height="62.4" rx="4" fill="#35ad9e"/>
+  <rect x="875" y="45.8" width="17" height="64.2" rx="4" fill="#35ad9e"/>
+  <rect x="905" y="44.0" width="17" height="66.0" rx="4" fill="#35ad9e"/>
+  <rect x="935" y="42.2" width="17" height="67.8" rx="4" fill="#ffb84d"/>
+  <rect x="965" y="40.4" width="17" height="69.6" rx="4" fill="#35ad9e"/>
+  <rect x="995" y="38.6" width="17" height="71.4" rx="4" fill="#35ad9e"/>
+  <rect x="1025" y="36.8" width="17" height="73.2" rx="4" fill="#35ad9e"/>
+  <rect x="1055" y="35.0" width="17" height="75.0" rx="4" fill="#35ad9e"/>
+  <rect x="1085" y="33.2" width="17" height="76.8" rx="4" fill="#35ad9e"/>
+  <rect x="1115" y="31.4" width="17" height="78.6" rx="4" fill="#35ad9e"/>
+  <rect x="1145" y="29.6" width="17" height="80.4" rx="4" fill="#35ad9e"/>
+  <rect x="1175" y="27.8" width="17" height="82.2" rx="4" fill="#ffb84d"/>
+  <rect x="1205" y="26.0" width="17" height="84.0" rx="4" fill="#35ad9e"/>
+  <rect x="1235" y="24.2" width="17" height="85.8" rx="4" fill="#35ad9e"/>
+  <rect x="1265" y="22.4" width="17" height="87.6" rx="4" fill="#35ad9e"/>
+  <rect x="1295" y="20.6" width="17" height="89.4" rx="4" fill="#35ad9e"/>
+  <rect x="1325" y="18.8" width="17" height="91.2" rx="4" fill="#35ad9e"/>
+  <rect x="1355" y="17.0" width="17" height="93.0" rx="4" fill="#35ad9e"/>
+  <rect x="1385" y="15.2" width="17" height="94.8" rx="4" fill="#35ad9e"/>
+  <rect x="1415" y="13.4" width="17" height="96.6" rx="4" fill="#ffb84d"/>
+  </svg>
+</div>
+<main class="app">
+<header><div class="brand"><img class="brand-logo" src="logo.svg" alt=""><div><h1 class="wordmark">SortLab</h1></div></div><span class="badge">Sorting visualizer</span></header>
+<select id="algorithm" hidden aria-hidden="true" tabindex="-1"></select>
+<section id="homePage" aria-label="Sorting algorithms">
+<div class="home-heading">
+<svg class="heading-effects" viewBox="0 0 480 130" aria-hidden="true" focusable="false">
+  <g class="splash-ripples">
+    <circle cx="240" cy="65" r="24" pathLength="1"/>
+    <circle cx="240" cy="65" r="35" pathLength="1"/>
+    <circle cx="240" cy="65" r="46" pathLength="1"/>
+  </g>
+  <g class="splash-droplets">
+    <circle cx="240" cy="65" r="2.5" style="--dx:-110px;--dy:-43px"/>
+    <circle cx="240" cy="65" r="2" style="--dx:-76px;--dy:49px"/>
+    <circle cx="240" cy="65" r="3" style="--dx:-28px;--dy:-60px"/>
+    <circle cx="240" cy="65" r="2.5" style="--dx:104px;--dy:-44px"/>
+    <circle cx="240" cy="65" r="2" style="--dx:80px;--dy:47px"/>
+    <circle cx="240" cy="65" r="2.5" style="--dx:30px;--dy:59px"/>
+  </g>
+  <g class="bolt-glow">
+    <path d="M51 35 L35 62 L49 62 L29 95"/>
+    <path d="M429 35 L445 62 L431 62 L451 95"/>
+  </g>
+  <g class="bolt-lines">
+    <path pathLength="100" d="M51 35 L35 62 L49 62 L29 95"/>
+    <path pathLength="100" d="M429 35 L445 62 L431 62 L451 95"/>
+  </g>
+</svg>
+<p class="eyebrow">EXPLORE</p><h2>Sorting algorithms</h2>
+</div>
+<div id="algorithmList" class="algorithm-list"></div>
+</section>
+<div id="workspace" hidden>
+  <div class="detail-header">
+    <a class="back-link" href="#/">← Back</a>
+    <h1 id="detailPageTitle">Quick sort</h1>
+    <img class="detail-logo" src="logo.svg" alt="SortLab">
+  </div>
+  <section class="panel stage" aria-label="Sorting visualization">
+    <div class="stagehead"><div><p class="eyebrow">VISUALIZATION</p><h2 id="stageTitle" class="sr-only">Quick sort</h2></div><span id="status" role="status">Ready</span></div>
+    <div id="numberGrid" class="number-grid" role="list" aria-label="Array of numbers"></div>
+    <div class="legend"><span><i class="normal"></i>Value</span><span><i class="active"></i>Comparing / reading</span><span><i class="write"></i>Swapping / writing</span><span><i class="done"></i>Sorted</span></div>
+  </section>
+  <section class="controls panel" aria-label="Visualization controls">
+<div class="actions"><button id="shuffle">New array</button><button id="start" class="primary">▶ Start</button><button id="pause" disabled>Ⅱ Pause</button><button id="previous" disabled>← Previous</button><button id="step">Next step →</button><button id="reset">Reset</button></div>
+<fieldset class="choice-group pattern-group"><legend>Input pattern</legend>
+<select id="pattern" hidden aria-hidden="true" tabindex="-1"><option value="random">Random</option><option value="nearly">Nearly sorted</option><option value="reverse">Reverse sorted</option><option value="few">Few unique values</option><option value="sorted">Sorted</option></select>
+<div id="patternChoices" class="choice-list"></div></fieldset>
+<label>Array size <output id="sizeValue">10</output><input id="size" type="range" min="10" max="160" value="10"></label>
+<label>Speed <output id="speedValue">5%</output><input id="speed" type="range" min="1" max="100" value="5"></label>
+</section>
+  <div class="learning-info">
+    <section id="mergeView" class="merge-view" hidden aria-label="Merge sort details">
+<div class="guide-heading"><p class="eyebrow">MERGE SORT VIEW</p><span id="mergePhase">Ready</span></div>
+<h3>Split tree</h3>
+<div id="mergeTree" class="merge-tree"></div>
+<h3>Temporary arrays</h3>
+<div class="buffer-row"><span>Left half</span><div id="leftBuffer" class="buffer"></div></div>
+<div class="buffer-row"><span>Right half</span><div id="rightBuffer" class="buffer"></div></div>
+<div class="buffer-row"><span>Merged output</span><div id="outputBuffer" class="buffer"></div></div>
+<p id="mergeHint">Start or step forward to split the array.</p>
+</section>
+    <section class="step-guide" aria-label="Step explanation"><div class="guide-heading"><p class="eyebrow">STEP EXPLANATION</p><span id="stepNumber">Step 0</span></div><p id="stepExplanation" aria-live="polite">Ready. Press Step to perform one operation.</p><div class="recent-operations"><p>Recent operations</p><ol id="history"></ol></div></section>
+    <div class="stats"><div><span>Comparisons</span><strong id="comparisons">0</strong></div><div><span>Writes</span><strong id="writes">0</strong></div><div><span>Steps</span><strong id="steps">0</strong></div></div>
+  </div>
+  <div class="details-grid"><section class="panel details"><h2>How it works</h2><p id="description"></p></section>
+<section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
+</div>
+</main>
+<script src="sorts.js"></script><script src="app.js"></script>
+</body></html>
+

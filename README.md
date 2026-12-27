@@ -28,7 +28,7 @@ Each sorting and searching visualizer shows pseudocode with the current operatio
 
 ## Graph algorithms
 
-Open Graph Algorithms from the home page to step through breadth-first search, depth-first search, or Dijkstra’s algorithm on an eight-node weighted network. Choose the start node and watch the frontier, visit order, edge checks, and shortest distances.
+Open Graph Algorithms from the home page to step through breadth-first search, depth-first search, or Dijkstra’s algorithm on an eight-node weighted network. Choose the start node and watch the frontier, visit order, edge checks, and shortest distances. Use the graph editor to add or move nodes, connect nodes, remove nodes, and update edge weights.
 
 ## Interactive Quiz
 

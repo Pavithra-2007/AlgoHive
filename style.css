@@ -1285,3 +1285,31 @@ body:has(#graphPage:not([hidden])) .app > header {display:none}
   #graphPage .graph-canvas-wrap {max-height:390px}
   #graphPage #graphCanvas {min-width:520px;width:100%}
 }
+
+/* Graph builder controls */
+#graphPage .graph-editor {
+  margin:0;padding:10px 12px 12px;
+  border:1px solid #c5d9e9;border-radius:11px;
+  background:rgba(234,242,250,.65);
+}
+#graphPage .graph-editor legend {padding:0 5px;font-size:13px;font-weight:750;color:#435d72}
+#graphPage .graph-editor-actions {display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 8px}
+#graphPage .graph-editor-actions button,
+#graphPage #graphAddNode,
+#graphPage #graphApplyWeight {padding:6px 10px;font-size:12px}
+#graphPage .graph-editor-actions button[aria-pressed="true"] {
+  background:#d6efeb;border-color:#70bcb3;color:#205d58;
+}
+#graphPage .graph-weight-control {
+  display:inline-flex;align-items:center;gap:7px;margin:3px 10px 3px 0;
+}
+#graphPage #graphWeight {
+  width:70px;padding:6px 8px;border:1px solid #bbd0e4;border-radius:7px;
+  background:#f3f7fc;color:#17213c;font:inherit;
+}
+#graphPage #graphEditHint {display:inline;font-size:12px;color:#536579;margin-left:8px}
+#graphPage .graph-node {cursor:grab;touch-action:none}
+#graphPage .graph-node:active {cursor:grabbing}
+#graphPage .graph-edge {cursor:pointer}
+#graphPage .graph-edge.selected line {stroke:#e2a33f;stroke-width:5}
+#graphPage fieldset:disabled {opacity:.62}

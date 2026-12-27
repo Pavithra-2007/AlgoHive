@@ -307,15 +307,20 @@ function route(){
   const quizzing=id==='quiz';
   const graphing=id==='graph'||id.startsWith('graph/');
   const structuring=id==='stack'||id==='queue';
+  const linkedListing=id==='linked-list';
   const graphAlgorithm=id.startsWith('graph/')?id.slice(6):'';
   const item=algorithms.find(s=>s.id===id);
-  $('homePage').hidden=!!item||racing||quizzing||graphing||structuring;
+  $('homePage').hidden=!!item||racing||quizzing||graphing||structuring||linkedListing;
   $('workspace').hidden=!item;
   $('racePage').hidden=!racing;
   $('quizPage').hidden=!quizzing;
   $('graphPage').hidden=!graphing;
   $('structurePage').hidden=!structuring;
-  if(structuring){
+  $('linkedListPage').hidden=!linkedListing;
+  if(linkedListing){
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveLinkedListUI.show();
+    document.title='Linked List | AlgoHive';
+  }else if(structuring){
     pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveStructureUI.show(id);
     document.title=(id==='stack'?'Stack':'Queue')+' | AlgoHive';
   }else if(graphing){

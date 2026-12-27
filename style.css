@@ -990,7 +990,7 @@ body:has(#workspace:not([hidden])) .app > header {display:none}
 .race-entry-link:hover {background:#205c5d}
 .data-structure-grid {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
   gap:16px;
   margin:24px 0 36px;
 }
@@ -1438,4 +1438,65 @@ body:has(#structurePage:not([hidden])) .app > header {display:none}
 @media(max-width:600px) {
   #structurePage .stack-visual {min-height:260px}
   #structurePage .queue-visual {justify-content:flex-start}
+}
+
+body:has(#linkedListPage:not([hidden])) .site-backdrop {
+  display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+body:has(#linkedListPage:not([hidden])) .app {
+  position:relative;z-index:1;width:100%;max-width:1500px;
+  padding:clamp(16px,3vw,44px) clamp(16px,4vw,72px);
+}
+body:has(#linkedListPage:not([hidden])) .app > header {display:none}
+#linkedListPage {display:flex;flex-direction:column;gap:14px}
+#linkedListPage .linked-list-controls,#linkedListPage .linked-list-stage,#linkedListPage .structure-history {
+  margin:0;background:rgba(255,255,255,.55);border-color:#c3d8e9;
+}
+#linkedListPage .linked-list-controls {display:flex;flex-direction:column;gap:14px}
+#linkedListPage .linked-list-controls h2 {font-size:clamp(21px,2.2vw,28px);color:#17213c}
+#linkedListPage .linked-list-controls p:not(.eyebrow) {margin-top:5px;color:#536579}
+#linkedListPage .linked-list-input-row {display:flex;flex-wrap:wrap;align-items:end;gap:9px}
+#linkedListPage .linked-list-input-row label {min-width:120px}
+#linkedListPage .linked-list-input-row label:first-child {flex:1 1 180px}
+#linkedListPage .linked-list-input-row label:nth-child(2) {flex:0 1 120px}
+#linkedListPage .linked-list-input-row input {
+  display:block;width:100%;margin-top:5px;padding:9px 10px;
+  border:1px solid #bbd0e4;border-radius:8px;background:#f3f7fc;color:#17213c;font:inherit;
+}
+#linkedListPage .linked-list-stage {min-height:290px}
+#linkedListPage .linked-list-visual {
+  display:flex;align-items:center;justify-content:flex-start;gap:10px;
+  min-height:210px;overflow-x:auto;padding:24px 18px;
+  border:1px solid #c5d9e9;border-radius:12px;background:#eaf3fa;
+}
+#linkedListPage .linked-node {
+  display:flex;flex:0 0 220px;flex-direction:column;gap:7px;
+  padding:9px;border:1px solid #87b8c7;border-radius:11px;
+  background:#f7fbff;color:#172b47;transition:background .2s,border-color .2s,transform .2s;
+}
+#linkedListPage .linked-node.is-active {background:#c7eee7;border-color:#55aaa0;transform:translateY(-4px)}
+#linkedListPage .linked-node.is-found {background:#ffefcc;border-color:#e6ae4c;box-shadow:0 0 0 3px #ffb84d33}
+#linkedListPage .linked-node-address {font:700 11px/1.2 ui-monospace,Consolas,monospace;color:#617991}
+#linkedListPage .linked-node-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #c5d9e9;border-radius:8px;overflow:hidden}
+#linkedListPage .linked-node-field {display:flex;min-width:0;min-height:67px;flex-direction:column;justify-content:space-between;gap:8px;padding:8px}
+#linkedListPage .linked-node-field+ .linked-node-field {border-left:1px solid #c5d9e9}
+#linkedListPage .linked-node-field>span {font-size:9px;letter-spacing:.04em;color:#71849a;font-weight:800}
+#linkedListPage .linked-node-field>strong {font-size:14px;overflow-wrap:anywhere}
+#linkedListPage .linked-node-data {background:#e7f0f8}
+#linkedListPage .linked-node-pointer {background:#eef5fa}
+#linkedListPage .linked-node-pointer>strong {font:750 12px/1.2 ui-monospace,Consolas,monospace;color:#286f70}
+#linkedListPage .linked-list-arrow {flex:0 0 auto;color:#2d8884;font-size:28px;font-weight:700}
+#linkedListPage .linked-list-endpoint {flex:0 0 auto;padding:6px 9px;border-radius:7px;background:#d8eee9;color:#205d58;font-size:11px;font-weight:800;letter-spacing:.06em}
+#linkedListPage .linked-list-empty {margin:auto;color:#536579;text-align:center}
+#linkedListPage .structure-hint {font-size:13px;color:#536579;margin:12px 0 0}
+#linkedListPage .structure-history h2 {font-size:19px;color:#17213c}
+#linkedListPage #linkedListHistory {margin:8px 0 0;padding-left:22px;color:#536579}
+#linkedListPage #linkedListHistory li {padding:4px}
+#linkedListPage button:disabled {opacity:.45}
+@media(max-width:600px) {
+  #linkedListPage .linked-list-visual {justify-content:flex-start;min-height:180px;padding:18px 12px}
+  #linkedListPage .linked-list-input-row label:first-child {flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #linkedListPage .linked-node {transition:none}
 }

@@ -101,10 +101,8 @@
 <div id="algorithmList" class="algorithm-list"></div>
 <div class="search-heading"><p class="eyebrow">EXPLORE</p><h2>Searching algorithms</h2></div>
 <div id="searchList" class="algorithm-list"></div>
-<div class="race-entry graph-entry">
-  <div><p class="eyebrow">EXPLORE GRAPHS</p><h2>Graph Algorithms</h2><p>Step through BFS, DFS, and Dijkstra's shortest path.</p></div>
-  <a class="race-entry-link" href="#/graph">Open graph lab →</a>
-</div>
+<div class="search-heading graph-home-heading"><p class="eyebrow">EXPLORE</p><h2>Graph algorithms</h2></div>
+<div id="graphList" class="algorithm-list"></div>
 <div class="race-entry quiz-entry">
   <div><p class="eyebrow">PRACTICE</p><h2>Interactive Quiz</h2><p>Predict the next comparison and check your understanding.</p></div>
   <a class="race-entry-link" href="#/quiz">Start a quiz →</a>
@@ -117,7 +115,7 @@
 <div id="graphPage" hidden>
   <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Graph Algorithms</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
   <section class="panel graph-config">
-    <div><p class="eyebrow">GRAPH LAB</p><h2>Explore the network</h2><p>Choose a traversal or shortest path algorithm, then step through the graph.</p></div>
+    <div><p class="eyebrow">GRAPH LAB</p><h2>Explore the network</h2><p>Choose a traversal, shortest path, or minimum spanning tree algorithm, then step through the graph.</p></div>
     <div id="graphAlgorithms" class="choice-list" role="group" aria-label="Graph algorithm"></div>
     <label class="graph-source-label">Start node
       <select id="graphSource"></select>
@@ -131,6 +129,16 @@
       </label>
       <p id="graphEditHint" role="status">Drag nodes to reposition them.</p>
     </fieldset>
+    <div class="graph-save-share">
+      <label>Graph name<input id="graphName" type="text" maxlength="40" placeholder="My graph"></label>
+      <button id="graphSave" type="button">Save graph</button>
+      <label>Saved graphs<select id="savedGraphs"><option value="">Choose a saved graph</option></select></label>
+      <button id="graphLoadSaved" type="button" disabled>Load saved</button>
+      <button id="graphDeleteSaved" type="button" disabled>Delete saved</button>
+      <button id="graphShare" type="button">Copy share link</button>
+      <input id="graphShareLink" type="text" readonly hidden aria-label="Share link">
+      <p id="graphSaveStatus" role="status"></p>
+    </div>
     <div class="actions"><button id="graphStart" class="primary">Start</button><button id="graphPause" disabled>Pause</button><button id="graphStep">Next step</button><button id="graphReset">Reset</button></div>
   </section>
   <p id="graphStatus" class="graph-status" role="status">Ready</p>
@@ -147,7 +155,19 @@
         <div id="graphDistancesWrap" hidden><h3>Shortest distances</h3><div id="graphDistances" class="graph-distances"></div></div>
       </aside>
     </div>
-    <div class="legend graph-legend"><span><i class="normal"></i>Unvisited</span><span><i class="active"></i>Current node</span><span><i class="write"></i>Frontier</span><span><i class="done"></i>Visited / shortest path</span></div>
+    <section class="panel graph-code-panel" aria-label="Graph algorithm code">
+  <div class="guide-heading"><div><p class="eyebrow">LEARN</p><h2>Graph algorithm code</h2></div></div>
+  <p class="code-caption">The C and Java examples use a weighted adjacency matrix, where zero means no edge. Node indices start at 0.</p>
+      <div class="code-tabs" role="tablist" aria-label="Graph code language">
+    <button type="button" id="graphJsTab" role="tab" aria-selected="true" aria-controls="graphJsPanel">JavaScript</button>
+    <button type="button" id="graphCTab" role="tab" aria-selected="false" aria-controls="graphCPanel">C</button>
+    <button type="button" id="graphJavaTab" role="tab" aria-selected="false" aria-controls="graphJavaPanel">Java</button>
+  </div>
+  <div id="graphJsPanel" role="tabpanel" aria-labelledby="graphJsTab"><p class="code-caption">Reference implementation using the selected algorithm.</p><pre class="source-code"><code id="graphJsCode"></code></pre></div>
+  <div id="graphCPanel" role="tabpanel" aria-labelledby="graphCTab" hidden><p class="code-caption">Reference implementation using an adjacency matrix.</p><pre class="source-code"><code id="graphCCode"></code></pre></div>
+  <div id="graphJavaPanel" role="tabpanel" aria-labelledby="graphJavaTab" hidden><p class="code-caption">Reference implementation using an adjacency matrix. Add `import java.util.*;` at the top.</p><pre class="source-code"><code id="graphJavaCode"></code></pre></div>
+</section>
+<div class="legend graph-legend"><span><i class="normal"></i>Unvisited</span><span><i class="active"></i>Current node</span><span><i class="write"></i>Frontier</span><span><i class="done"></i>Visited / selected edge</span></div>
   </section>
 </div>
 <div id="quizPage" hidden>
@@ -251,6 +271,7 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="graph-engine.js"></script><script src="graph.js"></script><script src="graph-engine.js"></script><script src="graph.js"></script><script src="quiz.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="graph-engine.js"></script><script src="graph-code-js.js"></script><script src="graph-code-c.js"></script><script src="graph-code-java.js"></script><script src="graph.js"></script><script src="quiz.js"></script><script src="app.js"></script>
 </body></html>
+
 

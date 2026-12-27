@@ -1313,3 +1313,36 @@ body:has(#graphPage:not([hidden])) .app > header {display:none}
 #graphPage .graph-edge {cursor:pointer}
 #graphPage .graph-edge.selected line {stroke:#e2a33f;stroke-width:5}
 #graphPage fieldset:disabled {opacity:.62}
+
+#graphPage .graph-save-share {
+  display:flex;flex-wrap:wrap;align-items:end;gap:8px;
+  padding:10px;border:1px solid #d3e0eb;border-radius:9px;background:#f4f8fc;
+}
+#graphPage .graph-save-share label {font-size:12px;color:#536579;font-weight:650}
+#graphPage .graph-save-share input:not([type="number"]),#graphPage .graph-save-share select {
+  display:block;min-width:130px;max-width:240px;margin-top:4px;padding:7px 9px;
+  border:1px solid #bbd0e4;border-radius:7px;background:#fff;color:#17213c;font:inherit;
+}
+#graphPage .graph-save-share>p {flex:1 0 100%;margin:0;font-size:12px;color:#286f70}
+#graphPage #graphShareLink {flex:1 1 300px;max-width:none}
+
+#homePage .graph-home-heading {margin-top:32px}
+
+#graphPage .graph-code-panel {
+  margin:0;background:rgba(255,255,255,.55);border-color:#c3d8e9;
+}
+#graphPage .graph-code-panel h2 {font-size:21px;color:#17213c}
+#graphPage .graph-code-panel .code-tabs {display:flex;gap:6px;margin:10px 0}
+#graphPage .graph-code-panel .code-tabs button {
+  padding:6px 11px;border-radius:8px;border:1px solid #c6d9e8;
+  background:#eaf2fa;color:#39536d;font-size:12px;
+}
+#graphPage .graph-code-panel .code-tabs button[aria-selected="true"] {
+  background:#d6efeb;border-color:#70bcb3;color:#205d58;font-weight:700;
+}
+#graphPage .graph-code-panel [role="tabpanel"][hidden] {display:none}
+#graphPage .graph-code-panel .source-code {
+  max-height:420px;overflow:auto;margin:0;padding:14px;
+  border:1px solid #c9dceb;border-radius:9px;background:#e6eff8;color:#223b57;
+  font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre;
+}

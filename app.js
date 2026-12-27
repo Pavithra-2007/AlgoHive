@@ -43,6 +43,10 @@ function addCard(item,list){
 }
 for(const item of AlgoHive)addCard(item,'algorithmList');
 for(const item of AlgoHiveSearch)addCard(item,'searchList');
+for(const item of AlgoHiveGraphUI.cards()){
+  const card={id:'graph/'+item.id,name:item.name};
+  addCard(card,'graphList');
+}
 makeChoices(pattern,'patternChoices');
 const current=()=>algorithms.find(s=>s.id===algorithm.value);
 function makeArray(){
@@ -298,10 +302,11 @@ $('customForm').addEventListener('submit',event=>{
 });
 details();fresh();
 function route(){
-  const id=location.hash.startsWith('#/')?location.hash.slice(2):'';
+  const id=location.hash.startsWith('#/')?location.hash.slice(2).split('?')[0]:'';
   const racing=id==='race';
   const quizzing=id==='quiz';
-  const graphing=id==='graph';
+  const graphing=id==='graph'||id.startsWith('graph/');
+  const graphAlgorithm=id.startsWith('graph/')?id.slice(6):'';
   const item=algorithms.find(s=>s.id===id);
   $('homePage').hidden=!!item||racing||quizzing||graphing;
   $('workspace').hidden=!item;
@@ -309,7 +314,7 @@ function route(){
   $('quizPage').hidden=!quizzing;
   $('graphPage').hidden=!graphing;
   if(graphing){
-    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.show();
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.show(graphAlgorithm);
     document.title='Graph Algorithms | AlgoHive';
   }else if(quizzing){
     pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveQuiz.show();

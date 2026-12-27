@@ -66,6 +66,67 @@ const AlgoHiveGraph = (() => {
     }
     yield {type:'complete',dist:dist.slice(),prev:prev.slice(),order:order.slice()};
   }
+  function* bellmanFord(start,activeGraph=graph){
+    const dist=Array(activeGraph.points.length).fill(Infinity),prev=Array(activeGraph.points.length).fill(-1),order=[];
+    dist[start]=0;
+    yield {type:'begin',node:start,dist:dist.slice(),prev:prev.slice(),order:order.slice()};
+    const directed=[];
+    for(const [a,b,weight] of activeGraph.edges){directed.push([a,b,weight],[b,a,weight]);}
+    for(let pass=0;pass<activeGraph.points.length-1;pass++){
+      let changed=false;
+      for(const [node,next,weight] of directed){
+        if(!Number.isFinite(dist[node]))continue;
+        const candidate=dist[node]+weight;
+        yield {type:'inspect',node,next,weight,candidate,dist:dist.slice(),prev:prev.slice(),order:order.slice(),pass};
+        if(candidate<dist[next]){
+          dist[next]=candidate;prev[next]=node;changed=true;
+          yield {type:'relax',node,next,weight,candidate,dist:dist.slice(),prev:prev.slice(),order:order.slice(),pass};
+        }
+      }
+      if(!changed)break;
+    }
+    for(let i=0;i<dist.length;i++)if(Number.isFinite(dist[i]))order.push(i);
+    yield {type:'complete',dist:dist.slice(),prev:prev.slice(),order:order.slice()};
+  }
+  function* prim(start,activeGraph=graph){
+    const count=activeGraph.points.length,used=Array(count).fill(false),order=[],chosen=[];
+    used[start]=true;order.push(start);
+    yield {type:'begin',node:start,order:order.slice(),chosen:chosen.slice()};
+    while(order.length<count){
+      let best=null;
+      for(const [a,b,weight] of activeGraph.edges){
+        if(used[a]===used[b])continue;
+        yield {type:'inspect',node:used[a]?a:b,next:used[a]?b:a,weight,order:order.slice(),chosen:chosen.slice()};
+        if(!best||weight<best.weight)best={a,b,weight};
+      }
+      if(!best)break;
+      used[best.a]=true;used[best.b]=true;
+      const next=used[best.a]&&order.includes(best.a)?best.b:best.a;
+      if(!order.includes(best.a))order.push(best.a);
+      if(!order.includes(best.b))order.push(best.b);
+      chosen.push([best.a,best.b,best.weight]);
+      yield {type:'addEdge',node:best.a,next:best.b,weight:best.weight,order:order.slice(),chosen:chosen.slice()};
+    }
+    yield {type:'complete',order:order.slice(),chosen:chosen.slice()};
+  }
+  function* kruskal(start,activeGraph=graph){
+    const parent=activeGraph.points.map((_,i)=>i),rank=Array(parent.length).fill(0),chosen=[],order=[];
+    const find=x=>{while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;};
+    const edges=activeGraph.edges.slice().sort((a,b)=>a[2]-b[2]);
+    yield {type:'begin',node:start,order:order.slice(),chosen:chosen.slice()};
+    for(const [a,b,weight] of edges){
+      yield {type:'inspect',node:a,next:b,weight,order:order.slice(),chosen:chosen.slice()};
+      let ra=find(a),rb=find(b);
+      if(ra===rb)continue;
+      if(rank[ra]<rank[rb])[ra,rb]=[rb,ra];
+      parent[rb]=ra;if(rank[ra]===rank[rb])rank[ra]++;
+      chosen.push([a,b,weight]);
+      if(!order.includes(a))order.push(a);if(!order.includes(b))order.push(b);
+      yield {type:'addEdge',node:a,next:b,weight,order:order.slice(),chosen:chosen.slice()};
+      if(chosen.length===parent.length-1)break;
+    }
+    yield {type:'complete',order:order.slice(),chosen:chosen.slice()};
+  }
   function neighbors(node,activeGraph=graph){
     const result=[];
     for(const [a,b,weight] of activeGraph.edges){
@@ -74,7 +135,7 @@ const AlgoHiveGraph = (() => {
     }
     return result.sort((a,b)=>a[0]-b[0]);
   }
-  return {graph,neighbors,bfs,dfs,dijkstra};
+  return {graph,neighbors,bfs,dfs,dijkstra,bellmanFord,prim,kruskal};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=AlgoHiveGraph;
 

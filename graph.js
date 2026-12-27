@@ -3,10 +3,13 @@ const AlgoHiveGraphUI = (() => {
   const algorithms=[
     {id:'bfs',name:'Breadth-first search',run:AlgoHiveGraph.bfs,frontier:'Queue'},
     {id:'dfs',name:'Depth-first search',run:AlgoHiveGraph.dfs,frontier:'Stack'},
-    {id:'dijkstra',name:"Dijkstra's algorithm",run:AlgoHiveGraph.dijkstra,frontier:''}
+    {id:'dijkstra',name:"Dijkstra's algorithm",run:AlgoHiveGraph.dijkstra,frontier:''},
+    {id:'bellmanFord',route:'bellman-ford',name:'Bellman–Ford',run:AlgoHiveGraph.bellmanFord,frontier:''},
+    {id:'prim',name:'Prim minimum spanning tree',run:AlgoHiveGraph.prim,frontier:''},
+    {id:'kruskal',name:'Kruskal minimum spanning tree',run:AlgoHiveGraph.kruskal,frontier:''}
   ];
   let graphData=cloneGraph(AlgoHiveGraph.graph),selected='bfs',iterator=null,event=null,step=0,playing=false,frame=0,last=0;
-  let visited=[],frontier=[],order=[],dist=[],previous=[],mode='move',pendingNode=-1,selectedEdge=null,dragging=-1;
+  let visited=[],frontier=[],order=[],dist=[],previous=[],treeEdges=[],codeLanguage='js',mode='move',pendingNode=-1,selectedEdge=null,dragging=-1;
   const complete=()=>event?.type==='complete';
   function cloneGraph(source){return {points:source.points.map(([x,y])=>[x,y]),edges:source.edges.map(e=>e.slice())};}
   function edgeWeight(a,b){return graphData.edges.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a))?.[2];}
@@ -50,7 +53,7 @@ const AlgoHiveGraphUI = (() => {
   function pause(){playing=false;cancelAnimationFrame(frame);last=0;render();}
   function reset(){
     playing=false;cancelAnimationFrame(frame);last=0;event=null;step=0;pendingNode=-1;
-    visited=Array(graphData.points.length).fill(false);frontier=[];order=[];
+    visited=Array(graphData.points.length).fill(false);frontier=[];order=[];treeEdges=[];
     dist=Array(graphData.points.length).fill(Infinity);previous=Array(graphData.points.length).fill(-1);
     const source=Number(el('graphSource').value);
     iterator=algorithms.find(a=>a.id===selected).run(source,graphData);
@@ -60,18 +63,21 @@ const AlgoHiveGraphUI = (() => {
     if(!e)return 'Press Next step to begin.';
     if(e.type==='begin')return 'Start at node '+(e.node+1)+'.';
     if(e.type==='visit')return 'Visit node '+(e.node+1)+'.';
-    if(e.type==='inspect')return selected==='dijkstra'
+    if(e.type==='inspect')return ['dijkstra','bellmanFord'].includes(selected)
       ?'Check edge '+(e.node+1)+' ↔ '+(e.next+1)+' with weight '+e.weight+'.'
-      :'Check neighbor node '+(e.next+1)+' from node '+(e.node+1)+'.';
+      :['prim','kruskal'].includes(selected)
+        ?'Consider edge '+(e.node+1)+'–'+(e.next+1)+' with weight '+e.weight+'.'
+        :'Check neighbor node '+(e.next+1)+' from node '+(e.node+1)+'.';
     if(e.type==='discover')return 'Add node '+(e.next+1)+' to the '+algorithms.find(a=>a.id===selected).frontier.toLowerCase()+'.';
     if(e.type==='relax')return 'Update node '+(e.next+1)+' distance to '+e.candidate+'.';
+    if(e.type==='addEdge')return 'Add edge '+(e.node+1)+'–'+(e.next+1)+' with weight '+e.weight+' to the minimum spanning tree.';
     return 'Traversal complete.';
   }
   function render(){
     const current=event?.node;
     const queued=new Set(frontier),seen=new Set(order);
-    const pathEdges=new Set();
-    if(selected==='dijkstra'&&complete())previous.forEach((parent,node)=>{if(parent>=0)pathEdges.add([Math.min(parent,node),Math.max(parent,node)].join(':'));});
+    const pathEdges=new Set(treeEdges.map(edge=>[Math.min(edge[0],edge[1]),Math.max(edge[0],edge[1])].join(':')));
+    if(['dijkstra','bellmanFord'].includes(selected)&&complete())previous.forEach((parent,node)=>{if(parent>=0)pathEdges.add([Math.min(parent,node),Math.max(parent,node)].join(':'));});
     for(const edge of el('graphCanvas').querySelectorAll('.graph-edge')){
       const a=Number(edge.dataset.a),b=Number(edge.dataset.b);
       const key=[Math.min(a,b),Math.max(a,b)].join(':');
@@ -84,14 +90,23 @@ const AlgoHiveGraphUI = (() => {
       const id=Number(node.dataset.node);
       node.setAttribute('class','graph-node '+(id===current?'current':queued.has(id)?'frontier':seen.has(id)?'visited':'unvisited'));
     }
-    el('graphAlgorithmName').textContent=algorithms.find(a=>a.id===selected).name;
+    const selectedAlgorithm=algorithms.find(a=>a.id===selected);
+    el('graphAlgorithmName').textContent=selectedAlgorithm.name;
+    el('graphJsCode').textContent=AlgoHiveGraphCodeJS[selected]||'Code unavailable.';
+    el('graphCCode').textContent=AlgoHiveGraphCodeC[selected]||'Code unavailable.';
+    el('graphJavaCode').textContent=AlgoHiveGraphCodeJava[selected]||'Code unavailable.';
+    for(const [language,panel] of [['js','graphJsPanel'],['c','graphCPanel'],['java','graphJavaPanel']]){
+      const active=language===codeLanguage;el(panel).hidden=!active;
+      el('graph'+(language==='js'?'Js':language==='c'?'C':'Java')+'Tab').setAttribute('aria-selected',String(active));
+    }
     el('graphStepCount').textContent='Step '+step;
     el('graphExplanation').textContent=explain(event);
     el('graphOrder').textContent=order.length?order.map(n=>n+1).join(' → '):'None yet';
-    el('graphFrontierCard').hidden=selected==='dijkstra';
+    const shortest=['dijkstra','bellmanFord'].includes(selected);
+    el('graphFrontierCard').hidden=shortest||['prim','kruskal'].includes(selected);
     el('frontierHeading').textContent=algorithms.find(a=>a.id===selected).frontier;
     el('graphFrontier').textContent=frontier.length?frontier.map(n=>n+1).join(', '):'Empty';
-    el('graphDistancesWrap').hidden=selected!=='dijkstra';
+    el('graphDistancesWrap').hidden=!shortest;
     el('graphDistances').replaceChildren(...dist.map((value,i)=>{
       const item=document.createElement('div');item.className='distance-chip'+(i===current?' current':'');
       const label=document.createElement('span');label.textContent='Node '+(i+1);
@@ -117,6 +132,7 @@ const AlgoHiveGraphUI = (() => {
     if(event.frontier)frontier=event.frontier;
     if(event.dist)dist=event.dist;
     if(event.prev)previous=event.prev;
+    if(event.chosen)treeEdges=event.chosen;
     render();
   }
   function tick(t){if(!playing)return;if(!last)last=t;if(t-last>=900){last=t;advance();}if(playing)frame=requestAnimationFrame(tick);}
@@ -139,7 +155,9 @@ const AlgoHiveGraphUI = (() => {
       if(pendingNode<0){pendingNode=node;setHint('Now select a second node to connect to node '+(node+1)+'.');return;}
       if(pendingNode===node){pendingNode=-1;setHint('Choose two different nodes.');return;}
       if(edgeWeight(pendingNode,node)!==undefined){pendingNode=-1;setHint('Those nodes are already connected.');return;}
-      graphData.edges.push([pendingNode,node,Number(el('graphWeight').value)]);
+      const weight=Number(el('graphWeight').value);
+      if(!Number.isInteger(weight)||weight<1||weight>99){setHint('Choose an edge weight from 1 to 99.');return;}
+      graphData.edges.push([pendingNode,node,weight]);
       pendingNode=-1;build();reset();setHint('Edge added with weight '+el('graphWeight').value+'.');return;
     }
   }
@@ -181,8 +199,108 @@ const AlgoHiveGraphUI = (() => {
   }
   function applyWeight(){
     if(selectedEdge===null){setHint('Select an edge on the graph first.');return;}
-    graphData.edges[selectedEdge][2]=Number(el('graphWeight').value);
+    const weight=Number(el('graphWeight').value);
+    if(!Number.isInteger(weight)||weight<1||weight>99){setHint('Choose an edge weight from 1 to 99.');return;}
+    graphData.edges[selectedEdge][2]=weight;
     build();reset();setHint('Edge weight updated.');
+  }
+  const storageKey='algohive-saved-graphs';
+  let lastShareToken='';
+  function savedList(){
+    try{const data=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(data)?data:[];}
+    catch{return [];}
+  }
+  function refreshSaved(){
+    const saved=savedList(),select=el('savedGraphs'),previousValue=select.value;
+    select.replaceChildren(new Option('Choose a saved graph',''));
+    saved.forEach((item,index)=>select.append(new Option(item.name,String(index))));
+    if(Array.from(select.options).some(option=>option.value===previousValue))select.value=previousValue;
+    el('graphLoadSaved').disabled=select.value==='';
+    el('graphDeleteSaved').disabled=select.value==='';
+  }
+  function graphState(){
+    return {version:1,graph:cloneGraph(graphData),algorithm:selected,start:Number(el('graphSource').value)};
+  }
+  function validateState(state){
+    if(!state||state.version!==1||!state.graph||!Array.isArray(state.graph.points)||!Array.isArray(state.graph.edges))throw Error('This graph link is invalid.');
+    const points=state.graph.points,edges=state.graph.edges;
+    if(points.length<2||points.length>16||points.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>!Number.isFinite(n))||p[0]<0||p[0]>800||p[1]<0||p[1]>420))throw Error('The graph must have 2–16 valid nodes.');
+    const seen=new Set();
+    for(const edge of edges){
+      if(!Array.isArray(edge)||edge.length!==3)throw Error('An edge in this graph is invalid.');
+      const [a,b,w]=edge;
+      if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>=points.length||b>=points.length||a===b||!Number.isInteger(w)||w<1||w>99)throw Error('An edge has an invalid node or weight.');
+      const key=[Math.min(a,b),Math.max(a,b)].join(':');
+      if(seen.has(key))throw Error('This graph contains duplicate edges.');
+      seen.add(key);
+    }
+    if(!algorithms.some(item=>item.id===state.algorithm)||!Number.isInteger(state.start)||state.start<0||state.start>=points.length)throw Error('The algorithm or start node is invalid.');
+  }
+  function loadState(state,name=''){
+    validateState(state);
+    graphData=cloneGraph(state.graph);selected=state.algorithm;
+    build();el('graphSource').value=String(state.start);
+    if(name)el('graphName').value=name;
+    updateMode('move');reset();render();
+  }
+  function encodeState(state){
+    const bytes=new TextEncoder().encode(JSON.stringify(state));
+    let binary='';bytes.forEach(byte=>binary+=String.fromCharCode(byte));
+    return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function decodeState(token){
+    if(token.length>12000)throw Error('This graph link is too large.');
+    const base=token.replace(/-/g,'+').replace(/_/g,'/');
+    const binary=atob(base.padEnd(Math.ceil(base.length/4)*4,'='));
+    const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function importSharedState(){
+    const query=location.hash.split('?')[1]||'';
+    const token=new URLSearchParams(query).get('state')||'';
+    if(!token||token===lastShareToken)return false;
+    try{
+      loadState(decodeState(token));
+      lastShareToken=token;
+      el('graphSaveStatus').textContent='Shared graph loaded.';
+      return true;
+    }catch(error){el('graphSaveStatus').textContent=error.message;return false;}
+  }
+  function saveCurrent(){
+    const name=el('graphName').value.trim()||'My graph';
+    const saved=savedList();
+    saved.push({name,state:graphState()});
+    try{
+      localStorage.setItem(storageKey,JSON.stringify(saved));
+      refreshSaved();el('savedGraphs').value=String(saved.length-1);
+      el('graphLoadSaved').disabled=false;
+      el('graphSaveStatus').textContent='Saved “'+name+'” in this browser.';
+    }catch{el('graphSaveStatus').textContent='Could not save. Browser storage may be unavailable.';}
+  }
+  function loadSaved(){
+    const item=savedList()[Number(el('savedGraphs').value)];
+    if(!item)return;
+    try{loadState(item.state,item.name);el('graphSaveStatus').textContent='Loaded “'+item.name+'”.';}
+    catch(error){el('graphSaveStatus').textContent=error.message;}
+  }
+  function deleteSaved(){
+    const index=Number(el('savedGraphs').value);if(!el('savedGraphs').value)return;
+    const saved=savedList();if(index<0||index>=saved.length)return;
+    const name=saved[index].name;saved.splice(index,1);
+    try{localStorage.setItem(storageKey,JSON.stringify(saved));refreshSaved();el('graphSaveStatus').textContent='Deleted “'+name+'”.';}
+    catch{el('graphSaveStatus').textContent='Could not update saved graphs.';}
+  }
+  async function shareCurrent(){
+    const url=new URL(location.href);
+    url.hash='/graph?state='+encodeState(graphState());
+    el('graphShareLink').value=url.href;el('graphShareLink').hidden=false;
+    try{
+      await navigator.clipboard.writeText(url.href);
+      el('graphSaveStatus').textContent='Share link copied.';
+    }catch{
+      el('graphShareLink').focus();el('graphShareLink').select();
+      el('graphSaveStatus').textContent='Copy the selected link.';
+    }
   }
   for(const algorithm of algorithms){
     const button=document.createElement('button');button.type='button';button.textContent=algorithm.name;button.dataset.algorithm=algorithm.id;
@@ -197,11 +315,25 @@ const AlgoHiveGraphUI = (() => {
   el('graphApplyWeight').addEventListener('click',applyWeight);
   el('graphCanvas').addEventListener('pointermove',moveNode);
   el('graphCanvas').addEventListener('pointerup',()=>{dragging=-1;});
+  for(const [language,tab] of [['js','graphJsTab'],['c','graphCTab'],['java','graphJavaTab']])el(tab).addEventListener('click',()=>{codeLanguage=language;render();});
   el('graphSource').addEventListener('change',reset);
+  el('savedGraphs').addEventListener('change',()=>{el('graphLoadSaved').disabled=el('savedGraphs').value==='';});
+  el('graphSave').addEventListener('click',saveCurrent);
+  el('graphLoadSaved').addEventListener('click',loadSaved);
+  el('graphDeleteSaved').addEventListener('click',deleteSaved);
+  el('graphShare').addEventListener('click',shareCurrent);
   el('graphStart').addEventListener('click',()=>{if(complete())reset();playing=true;last=0;render();frame=requestAnimationFrame(tick);});
   el('graphPause').addEventListener('click',pause);
   el('graphStep').addEventListener('click',advance);
   el('graphReset').addEventListener('click',reset);
-  build();reset();updateMode('move');
-  return {show:render,hide(){if(playing)pause();}};
+  build();reset();updateMode('move');refreshSaved();
+  function show(requested){
+    const imported=importSharedState();
+    const requestedItem=algorithms.find(item=>item.id===requested||item.route===requested);
+    if(!imported&&requestedItem&&selected!==requestedItem.id){
+      selected=requestedItem.id;el('graphSource').value='0';reset();
+    }
+    render();
+  }
+  return {cards:()=>algorithms.map(item=>({id:item.route||item.id,name:item.name})),show,hide(){if(playing)pause();}};
 })();

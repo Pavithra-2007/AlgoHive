@@ -28,7 +28,7 @@ Each sorting and searching visualizer shows pseudocode with the current operatio
 
 ## Graph algorithms
 
-Open Graph Algorithms from the home page to step through breadth-first search, depth-first search, or Dijkstra’s algorithm on an eight-node weighted network. Choose the start node and watch the frontier, visit order, edge checks, and shortest distances. Use the graph editor to add or move nodes, connect nodes, remove nodes, and update edge weights.
+Open Graph Algorithms from the home page to step through breadth-first search, depth-first search, Dijkstra’s algorithm, Bellman–Ford, Prim’s algorithm, or Kruskal’s algorithm on an eight-node weighted network. Choose the start node and watch the frontier, visit order, edge checks, and shortest distances. JavaScript, C, and Java reference code is available for each graph algorithm. Use the graph editor to add or move nodes, connect nodes, remove nodes, and update edge weights. Save custom graphs in the current browser or copy a share link containing the graph, chosen algorithm, and start node.
 
 ## Interactive Quiz
 
@@ -50,7 +50,7 @@ node --test sorts.test.js searches.test.js race.test.js learning.test.js
 - `sorts.js` — sorting algorithm generators
 - `searches.js` — searching algorithm generators
 - `race-engine.js` and `race.js` — race state and interface
-- `graph-engine.js` and `graph.js` — graph algorithms and visualizer
+- `graph-engine.js`, `graph.js`, and `graph-code-*.js` — graph algorithms, editor, saved graphs, share links, and reference code
 - `learning.js` — pseudocode and custom-array validation
 - `algorithm-code.js`, `algorithm-code-c.js`, and `algorithm-code-java.js` — reference functions in JavaScript, C, and Java
 - `algohive-logo.svg` — AlgoHive logo

@@ -306,14 +306,19 @@ function route(){
   const racing=id==='race';
   const quizzing=id==='quiz';
   const graphing=id==='graph'||id.startsWith('graph/');
+  const structuring=id==='stack'||id==='queue';
   const graphAlgorithm=id.startsWith('graph/')?id.slice(6):'';
   const item=algorithms.find(s=>s.id===id);
-  $('homePage').hidden=!!item||racing||quizzing||graphing;
+  $('homePage').hidden=!!item||racing||quizzing||graphing||structuring;
   $('workspace').hidden=!item;
   $('racePage').hidden=!racing;
   $('quizPage').hidden=!quizzing;
   $('graphPage').hidden=!graphing;
-  if(graphing){
+  $('structurePage').hidden=!structuring;
+  if(structuring){
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveStructureUI.show(id);
+    document.title=(id==='stack'?'Stack':'Queue')+' | AlgoHive';
+  }else if(graphing){
     pause();AlgoHiveRace.hide();AlgoHiveGraphUI.show(graphAlgorithm);
     document.title='Graph Algorithms | AlgoHive';
   }else if(quizzing){

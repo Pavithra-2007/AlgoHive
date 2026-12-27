@@ -26,6 +26,10 @@ Open Algorithm Race from the home page to run two sorting algorithms on identica
 
 Each sorting and searching visualizer shows pseudocode with the current operation highlighted, plus JavaScript, C, and Java reference functions. Enter 2–160 whole numbers from 0 to 100 in the custom array field. Ordered searches sort the supplied values before searching.
 
+## Stacks and queues
+
+Open Stack or Queue from the home page to practice push and pop, or enqueue and dequeue. Capacity can be adjusted and recent operations are listed.
+
 ## Graph algorithms
 
 Open Graph Algorithms from the home page to step through breadth-first search, depth-first search, Dijkstra’s algorithm, Bellman–Ford, Prim’s algorithm, or Kruskal’s algorithm on an eight-node weighted network. Choose the start node and watch the frontier, visit order, edge checks, and shortest distances. JavaScript, C, and Java reference code is available for each graph algorithm. Use the graph editor to add or move nodes, connect nodes, remove nodes, and update edge weights. Save custom graphs in the current browser or copy a share link containing the graph, chosen algorithm, and start node.
@@ -51,6 +55,7 @@ node --test sorts.test.js searches.test.js race.test.js learning.test.js
 - `searches.js` — searching algorithm generators
 - `race-engine.js` and `race.js` — race state and interface
 - `graph-engine.js`, `graph.js`, and `graph-code-*.js` — graph algorithms, editor, saved graphs, share links, and reference code
+- `structures-engine.js` and `structures.js` — stack and queue interactions
 - `learning.js` — pseudocode and custom-array validation
 - `algorithm-code.js`, `algorithm-code-c.js`, and `algorithm-code-java.js` — reference functions in JavaScript, C, and Java
 - `algohive-logo.svg` — AlgoHive logo

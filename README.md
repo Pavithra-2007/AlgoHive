@@ -32,6 +32,10 @@ Open Stack or Queue from the home page to practice push and pop, or enqueue and 
 
 Open Linked List to add nodes at either end, remove or find a value, and follow the head-to-tail pointers in the visual representation.
 
+Open Binary Search Tree to insert and search whole numbers or inspect inorder, preorder, and postorder traversals. Open Trie to store words, search for exact words, and check prefixes.
+
+Each data structure lab includes JavaScript, C, and Java reference implementations.
+
 ## Graph algorithms
 
 Open Graph Algorithms from the home page to step through breadth-first search, depth-first search, Dijkstra’s algorithm, Bellman–Ford, Prim’s algorithm, or Kruskal’s algorithm on an eight-node weighted network. Choose the start node and watch the frontier, visit order, edge checks, and shortest distances. JavaScript, C, and Java reference code is available for each graph algorithm. Use the graph editor to add or move nodes, connect nodes, remove nodes, and update edge weights. Save custom graphs in the current browser or copy a share link containing the graph, chosen algorithm, and start node.
@@ -59,6 +63,9 @@ node --test sorts.test.js searches.test.js race.test.js learning.test.js
 - `graph-engine.js`, `graph.js`, and `graph-code-*.js` — graph algorithms, editor, saved graphs, share links, and reference code
 - `structures-engine.js` and `structures.js` — stack and queue interactions
 - `linked-list-engine.js` and `linked-list.js` — singly linked list operations and visualization
+- `tree-engine.js` and `tree.js` — binary search tree operations, search path, and traversals
+- `trie-engine.js` and `trie.js` — word and prefix operations with shared character paths
+- `data-structure-code.js` and `data-structure-code-ui.js` — JavaScript, C, and Java examples for the data structure labs
 - `learning.js` — pseudocode and custom-array validation
 - `algorithm-code.js`, `algorithm-code-c.js`, and `algorithm-code-java.js` — reference functions in JavaScript, C, and Java
 - `algohive-logo.svg` — AlgoHive logo

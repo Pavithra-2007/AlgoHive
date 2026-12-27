@@ -59,6 +59,6 @@ const AlgoHiveLinkedListUI = (() => {
     if(state.items.length>capacity){render('Capacity must be at least '+state.items.length+' for the current nodes.');return;}
     state.capacity=capacity;render('Capacity set to '+capacity+'.');
   });
-  function show(){state=AlgoHiveLinkedList.create(Number(el('linkedListCapacity').value)||8);history=[];render('Ready. Add a value to begin.');}
+  function show(){state=AlgoHiveLinkedList.create(Number(el('linkedListCapacity').value)||8);history=[];AlgoHiveStructureCodeUI.show('linkedList');render('Ready. Add a value to begin.');}
   return {show};
 })();

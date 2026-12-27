@@ -116,6 +116,14 @@
     <div><p class="eyebrow">DATA STRUCTURE</p><h2>Linked List</h2><p>Follow nodes and pointers as values are added, removed, and found.</p></div>
     <a class="race-entry-link" href="#/linked-list">Open linked list lab →</a>
   </article>
+  <article class="data-structure-entry">
+    <div><p class="eyebrow">DATA STRUCTURE</p><h2>Binary Search Tree</h2><p>Insert numbers, search branches, and inspect tree traversals.</p></div>
+    <a class="race-entry-link" href="#/tree">Open tree lab →</a>
+  </article>
+  <article class="data-structure-entry">
+    <div><p class="eyebrow">DATA STRUCTURE</p><h2>Trie</h2><p>Store words by shared prefixes and explore each character path.</p></div>
+    <a class="race-entry-link" href="#/trie">Open trie lab →</a>
+  </article>
 </div>
 <div class="race-entry quiz-entry">
   <div><p class="eyebrow">PRACTICE</p><h2>Interactive Quiz</h2><p>Predict the next comparison and check your understanding.</p></div>
@@ -147,6 +155,7 @@
   <section class="panel structure-history">
     <h2>Recent operations</h2><ol id="structureHistory"></ol>
   </section>
+  <section id="structureCodePanel" class="panel data-structure-code" aria-label="Stack and queue code"></section>
 </div>
 <div id="linkedListPage" hidden>
   <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Linked List</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
@@ -169,6 +178,49 @@
     <p class="structure-hint">Each node stores data and the address of the next node. HEAD points to the first address; the last node points to NULL. Addresses are illustrative.</p>
   </section>
   <section class="panel structure-history"><h2>Recent operations</h2><ol id="linkedListHistory"></ol></section>
+  <section id="linkedListCodePanel" class="panel data-structure-code" aria-label="Linked list code"></section>
+</div>
+<div id="treePage" hidden>
+  <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Binary Search Tree</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
+  <section class="panel tree-controls">
+    <div><p class="eyebrow">DATA STRUCTURE LAB</p><h2>Binary Search Tree</h2><p>Smaller values go left and larger values go right. Insert values to build the tree, then search or traverse it.</p></div>
+    <div class="tree-input-row">
+      <label>Number<input id="treeValue" type="number" step="1" placeholder="Enter a number"></label>
+      <button id="treeInsert" class="primary">Insert</button>
+      <button id="treeFind">Search</button>
+      <button id="treeInorder">Inorder</button>
+      <button id="treePreorder">Preorder</button>
+      <button id="treePostorder">Postorder</button>
+      <button id="treeClear">Clear</button>
+    </div>
+  </section>
+  <p id="treeStatus" class="structure-status" role="status">Ready. Insert a number to begin.</p>
+  <section class="panel structure-stage tree-stage">
+    <div class="structure-stage-head"><h2>Tree structure</h2><span id="treeCount">0 / 15 nodes</span></div>
+    <div id="treeVisual" class="tree-visual" role="tree" aria-label="Binary search tree"></div>
+    <p class="structure-hint">Follow the branches: values smaller than a node are on the left; larger values are on the right.</p>
+  </section>
+  <section id="treeCodePanel" class="panel data-structure-code" aria-label="Binary search tree code"></section>
+</div>
+<div id="triePage" hidden>
+  <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Trie</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
+  <section class="panel trie-controls">
+    <div><p class="eyebrow">DATA STRUCTURE LAB</p><h2>Prefix tree</h2><p>Each path spells a word. Shared prefixes reuse the same starting nodes.</p></div>
+    <div class="trie-input-row">
+      <label>Word or prefix<input id="trieValue" type="text" maxlength="12" placeholder="Type letters"></label>
+      <button id="trieInsert" class="primary">Add word</button>
+      <button id="trieFind">Search word</button>
+      <button id="triePrefix">Find prefix</button>
+      <button id="trieClear">Clear</button>
+    </div>
+  </section>
+  <p id="trieStatus" class="structure-status" role="status">Ready. Add a word to begin.</p>
+  <section class="panel structure-stage trie-stage">
+    <div class="structure-stage-head"><h2>Character paths</h2><span id="trieCount">0 words</span></div>
+    <div id="trieVisual" class="trie-visual" role="tree" aria-label="Trie character paths"></div>
+    <p class="structure-hint">Filled nodes mark the end of a stored word. A shared branch represents a shared prefix.</p>
+  </section>
+  <section id="trieCodePanel" class="panel data-structure-code" aria-label="Trie code"></section>
 </div>
 <div id="graphPage" hidden>
   <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Graph Algorithms</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
@@ -329,7 +381,7 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="structures-engine.js"></script><script src="structures.js"></script><script src="linked-list-engine.js"></script><script src="linked-list.js"></script><script src="graph-engine.js"></script><script src="graph-code-js.js"></script><script src="graph-code-c.js"></script><script src="graph-code-java.js"></script><script src="graph.js"></script><script src="quiz.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="structures-engine.js"></script><script src="structures.js"></script><script src="linked-list-engine.js"></script><script src="linked-list.js"></script><script src="tree-engine.js"></script><script src="tree.js"></script><script src="trie-engine.js"></script><script src="trie.js"></script><script src="data-structure-code.js"></script><script src="data-structure-code-ui.js"></script><script src="graph-engine.js"></script><script src="graph-code-js.js"></script><script src="graph-code-c.js"></script><script src="graph-code-java.js"></script><script src="graph.js"></script><script src="quiz.js"></script><script src="app.js"></script>
 </body></html>
 
 

@@ -308,16 +308,26 @@ function route(){
   const graphing=id==='graph'||id.startsWith('graph/');
   const structuring=id==='stack'||id==='queue';
   const linkedListing=id==='linked-list';
+  const treeing=id==='tree';
+  const trieing=id==='trie';
   const graphAlgorithm=id.startsWith('graph/')?id.slice(6):'';
   const item=algorithms.find(s=>s.id===id);
-  $('homePage').hidden=!!item||racing||quizzing||graphing||structuring||linkedListing;
+  $('homePage').hidden=!!item||racing||quizzing||graphing||structuring||linkedListing||treeing||trieing;
   $('workspace').hidden=!item;
   $('racePage').hidden=!racing;
   $('quizPage').hidden=!quizzing;
   $('graphPage').hidden=!graphing;
   $('structurePage').hidden=!structuring;
   $('linkedListPage').hidden=!linkedListing;
-  if(linkedListing){
+  $('treePage').hidden=!treeing;
+  $('triePage').hidden=!trieing;
+  if(treeing){
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveTreeUI.show();
+    document.title='Binary Search Tree | AlgoHive';
+  }else if(trieing){
+    pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveTrieUI.show();
+    document.title='Trie | AlgoHive';
+  }else if(linkedListing){
     pause();AlgoHiveRace.hide();AlgoHiveGraphUI.hide();AlgoHiveLinkedListUI.show();
     document.title='Linked List | AlgoHive';
   }else if(structuring){

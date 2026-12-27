@@ -3,6 +3,7 @@ const AlgoHiveStructureUI = (() => {
   let state=AlgoHiveStructures.create('stack'),history=[];
   function setKind(kind){
     state=AlgoHiveStructures.create(kind,Number(el('structureCapacity').value)||8);
+    AlgoHiveStructureCodeUI.show(kind);
     history=[];
     const stack=kind==='stack';
     el('structureTitle').textContent=stack?'Stack':'Queue';

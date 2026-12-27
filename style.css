@@ -1500,3 +1500,99 @@ body:has(#linkedListPage:not([hidden])) .app > header {display:none}
 @media(prefers-reduced-motion:reduce) {
   #linkedListPage .linked-node {transition:none}
 }
+
+body:has(#treePage:not([hidden])) .site-backdrop,
+body:has(#triePage:not([hidden])) .site-backdrop {
+  display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+body:has(#treePage:not([hidden])) .app,
+body:has(#triePage:not([hidden])) .app {
+  position:relative;z-index:1;width:100%;max-width:1500px;
+  padding:clamp(16px,3vw,44px) clamp(16px,4vw,72px);
+}
+body:has(#treePage:not([hidden])) .app > header,
+body:has(#triePage:not([hidden])) .app > header {display:none}
+#treePage,#triePage {display:flex;flex-direction:column;gap:14px}
+#treePage .tree-controls,#treePage .tree-stage,#triePage .trie-controls,#triePage .trie-stage {
+  margin:0;background:rgba(255,255,255,.55);border-color:#c3d8e9;
+}
+#treePage .tree-controls,#triePage .trie-controls {display:flex;flex-direction:column;gap:14px}
+#treePage .tree-controls h2,#triePage .trie-controls h2 {font-size:clamp(21px,2.2vw,28px);color:#17213c}
+#treePage .tree-controls p:not(.eyebrow),#triePage .trie-controls p:not(.eyebrow) {margin-top:5px;color:#536579}
+#treePage .tree-input-row,#triePage .trie-input-row {display:flex;flex-wrap:wrap;align-items:end;gap:9px}
+#treePage .tree-input-row label,#triePage .trie-input-row label {min-width:120px}
+#treePage .tree-input-row input,#triePage .trie-input-row input {
+  display:block;width:100%;margin-top:5px;padding:9px 10px;
+  border:1px solid #bbd0e4;border-radius:8px;background:#f3f7fc;color:#17213c;font:inherit;
+}
+#treePage .tree-input-row label {flex:0 1 170px}
+#triePage .trie-input-row label {flex:1 1 220px}
+#treePage .tree-stage,#triePage .trie-stage {min-height:320px}
+#treePage .tree-visual,#triePage .trie-visual {
+  min-height:240px;overflow:auto;padding:22px;
+  border:1px solid #c5d9e9;border-radius:12px;background:#eaf3fa;
+}
+#treePage .tree-canvas {display:flex;width:max-content;min-width:100%;justify-content:center;padding:6px 12px 18px}
+#treePage .tree-branch {position:relative;display:flex;flex-direction:column;align-items:center;flex:0 0 auto}
+#treePage .tree-node {
+  position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;
+  border:2px solid #4a9c99;border-radius:50%;background:#dff3f0;color:#172b47;font-weight:800;
+}
+#treePage .tree-node[aria-expanded="true"]::after {position:absolute;top:100%;left:50%;height:22px;border-left:1px solid #68aaa5;content:""}
+#treePage .tree-node.is-visited {background:#b6e9df;border-color:#2d8884}
+#treePage .tree-node.is-found {background:#ffde9f;border-color:#d99528;box-shadow:0 0 0 4px #ffb84d33}
+#treePage .tree-node.is-inserted {background:#ccebd9;border-color:#58a77c}
+#treePage .tree-children {position:relative;display:flex;justify-content:center;gap:12px;padding-top:22px}
+#treePage .tree-children::before {position:absolute;top:0;left:25%;right:25%;border-top:1px solid #68aaa5;content:""}
+#treePage .tree-child {position:relative;display:flex;justify-content:center;min-width:90px}
+#treePage .tree-child::before {position:absolute;top:0;left:50%;height:22px;border-left:1px solid #68aaa5;content:""}
+#treePage .tree-null {width:48px;height:48px;border:1px dashed #afc5d6;border-radius:50%;background:#f5f9fc66}
+#treePage .structure-hint,#triePage .structure-hint {font-size:13px;color:#536579;margin:12px 0 0}
+#treePage button:disabled,#triePage button:disabled {opacity:.45}
+#triePage .trie-visual {display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+#triePage .trie-root {padding:6px 12px;border-radius:16px;background:#d8eee9;color:#205d58;font-size:11px;font-weight:800;letter-spacing:.06em}
+#triePage .trie-roots {display:flex;align-items:flex-start;gap:18px;width:max-content;min-width:100%;padding:4px 8px 18px}
+#triePage .trie-branch {display:flex;flex-direction:column;align-items:center;flex:0 0 auto}
+#triePage .trie-node {
+  position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;
+  border:1px solid #72aaa8;border-radius:50%;background:#f7fbff;color:#172b47;font-size:18px;font-weight:800;
+}
+#triePage .trie-node.is-word-end {background:#c7eee7;border:2px solid #3c9c8d;box-shadow:inset 0 0 0 3px #f7fbff}
+#triePage .trie-node.is-visited {outline:3px solid #22a99b55;outline-offset:2px}
+#triePage .trie-node.is-found {background:#ffde9f;border-color:#d99528}
+#triePage .trie-node.is-prefix-match {background:#cfe5fa;border-color:#578fc0}
+#triePage .trie-node[aria-expanded="true"]::after {position:absolute;top:100%;left:50%;height:20px;border-left:1px solid #68aaa5;content:""}
+#triePage .trie-children {position:relative;display:flex;justify-content:center;gap:10px;padding-top:20px}
+#triePage .trie-children::before {position:absolute;top:0;left:20px;right:20px;border-top:1px solid #68aaa5;content:""}
+#triePage .trie-children>.trie-branch {position:relative}
+#triePage .trie-children>.trie-branch::before {position:absolute;top:0;left:50%;height:20px;border-left:1px solid #68aaa5;content:""}
+@media(max-width:600px) {
+  #treePage .tree-visual,#triePage .trie-visual {min-height:210px;padding:14px}
+  #treePage .tree-canvas {justify-content:flex-start}
+  #treePage .tree-input-row label {flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #treePage *,#triePage * {scroll-behavior:auto!important}
+}
+.data-structure-code {
+  margin:0;background:rgba(255,255,255,.55);border-color:#c3d8e9;
+}
+.data-structure-code h2 {margin:0;color:#17213c;font-size:21px}
+.data-structure-code .code-tabs {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.data-structure-code .code-tabs button {
+  padding:6px 11px;border-radius:8px;border:1px solid #c6d9e8;
+  background:#eaf2fa;color:#39536d;font-size:12px;
+}
+.data-structure-code .code-tabs button[aria-selected="true"] {
+  background:#d6efeb;border-color:#70bcb3;color:#205d58;font-weight:700;
+}
+.data-structure-code .code-caption {margin:0 0 7px;color:#536579;font-size:12px}
+.data-structure-code [role="tabpanel"][hidden] {display:none}
+.data-structure-code .source-code {
+  max-height:420px;overflow:auto;margin:0;padding:14px;
+  border:1px solid #c9dceb;border-radius:9px;background:#e6eff8;color:#223b57;
+  font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre;
+}
+@media(max-width:600px) {
+  .data-structure-code .source-code {max-height:360px;font-size:11px}
+}

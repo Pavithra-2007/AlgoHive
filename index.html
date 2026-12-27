@@ -101,7 +101,39 @@
 <div id="algorithmList" class="algorithm-list"></div>
 <div class="search-heading"><p class="eyebrow">EXPLORE</p><h2>Searching algorithms</h2></div>
 <div id="searchList" class="algorithm-list"></div>
+<div class="race-entry">
+  <div><p class="eyebrow">LEARNING TOOLS</p><h2>Algorithm Race</h2><p>Compare two sorting algorithms on the same array.</p></div>
+  <a class="race-entry-link" href="#/race">Open race →</a>
+</div>
 </section>
+<div id="racePage" hidden>
+  <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Algorithm Race</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
+  <section class="panel race-config" aria-label="Race controls">
+    <div class="race-config-heading"><p class="eyebrow">SETUP</p><h2>Choose two algorithms</h2></div>
+    <div class="race-selectors"><fieldset class="choice-group"><legend>Lane 1 algorithm</legend><div id="raceChoices0" class="choice-list"></div></fieldset><fieldset class="choice-group"><legend>Lane 2 algorithm</legend><div id="raceChoices1" class="choice-list"></div></fieldset></div>
+    <div class="race-controls">
+      <div class="actions"><button id="raceNew">New array</button><button id="raceStart" class="primary">Start</button><button id="racePause" disabled>Pause</button><button id="raceStep">Next round</button><button id="raceReset">Reset</button></div>
+      <label>Array size <output id="raceSizeValue">10</output><input id="raceSize" type="range" min="10" max="100" value="10"></label>
+      <label>Speed <output id="raceSpeedValue">5%</output><input id="raceSpeed" type="range" min="1" max="100" value="5"></label>
+    </div>
+  </section>
+  <p id="raceStatus" class="race-status" role="status">Ready to race</p>
+  <div class="race-lanes"><section class="panel race-lane">
+  <div class="race-lane-head"><div><p class="eyebrow">LANE 1</p><h2 id="raceName0"></h2></div><span id="raceLaneStatus0" class="badge">Ready</span></div>
+  <div id="raceArray0" class="race-array" role="list" aria-label="Sorting array"></div>
+  <div class="race-operation"><span>Current operation</span><p id="raceOperation0">Ready to start.</p></div>
+  <div id="raceBuffers0" class="race-buffers" hidden></div>
+  <div class="race-metrics"><div><span>Comparisons</span><strong id="raceCompare0">0</strong></div><div><span>Writes</span><strong id="raceWrite0">0</strong></div><div><span>Steps</span><strong id="raceSteps0">0</strong></div></div>
+</section><section class="panel race-lane">
+  <div class="race-lane-head"><div><p class="eyebrow">LANE 2</p><h2 id="raceName1"></h2></div><span id="raceLaneStatus1" class="badge">Ready</span></div>
+  <div id="raceArray1" class="race-array" role="list" aria-label="Sorting array"></div>
+  <div class="race-operation"><span>Current operation</span><p id="raceOperation1">Ready to start.</p></div>
+  <div id="raceBuffers1" class="race-buffers" hidden></div>
+  <div class="race-metrics"><div><span>Comparisons</span><strong id="raceCompare1">0</strong></div><div><span>Writes</span><strong id="raceWrite1">0</strong></div><div><span>Steps</span><strong id="raceSteps1">0</strong></div></div>
+</section></div>
+  <div class="legend race-legend"><span><i class="normal"></i>Value</span><span><i class="active"></i>Comparing</span><span><i class="write"></i>Writing</span><span><i class="done"></i>Sorted</span></div>
+  <p class="race-note">Each round advances one operation per lane. Results compare visualized steps, including comparisons, writes and any split or merge events.</p>
+</div>
 <div id="workspace" hidden>
   <div class="detail-header">
     <a class="back-link" href="#/">← Back</a>
@@ -141,6 +173,6 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="searches.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="app.js"></script>
 </body></html>
 

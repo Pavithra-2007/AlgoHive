@@ -245,17 +245,23 @@ speed.addEventListener('input',()=>{$('speedValue').textContent=speed.value+'%';
 details();fresh();
 function route(){
   const id=location.hash.startsWith('#/')?location.hash.slice(2):'';
+  const racing=id==='race';
   const item=algorithms.find(s=>s.id===id);
-  $('homePage').hidden=!!item;
+  $('homePage').hidden=!!item||racing;
   $('workspace').hidden=!item;
-  if(item){
+  $('racePage').hidden=!racing;
+  if(racing){
+    pause();AlgoHiveRace.show();
+    document.title='Algorithm Race | AlgoHive';
+  }else if(item){
+    AlgoHiveRace.hide();
     if(algorithm.value!==item.id){
       algorithm.value=item.id;
       algorithm.dispatchEvent(new Event('change'));
     }
     document.title=item.name+' | AlgoHive';
   }else{
-    pause();
+    AlgoHiveRace.hide();pause();
     document.title='AlgoHive — Sorting and searching algorithms';
   }
   window.scrollTo(0,0);

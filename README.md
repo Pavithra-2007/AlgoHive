@@ -18,12 +18,16 @@ The detail pages show the current array, operation explanations, and time and sp
 
 Linear, binary, jump, exponential, and interpolation search are included. Choose a target and step through each probe. All except linear search use sorted input.
 
+## Algorithm Race
+
+Open Algorithm Race from the home page to run two sorting algorithms on identical input. Start, pause, or advance one round at a time. Each lane tracks comparisons, writes, and visualized steps. Results compare step counts, including split and merge events, rather than wall-clock time.
+
 ## Tests
 
 With Node.js installed, run:
 
 ```sh
-node --test sorts.test.js searches.test.js
+node --test sorts.test.js searches.test.js race.test.js
 ```
 
 ## Project files
@@ -33,6 +37,7 @@ node --test sorts.test.js searches.test.js
 - `app.js` — visualization and playback interface
 - `sorts.js` — sorting algorithm generators
 - `searches.js` — searching algorithm generators
+- `race-engine.js` and `race.js` — race state and interface
 - `algohive-logo.svg` — AlgoHive logo
 
 The site is static and can be hosted directly from the repository root.

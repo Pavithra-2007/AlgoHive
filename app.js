@@ -300,11 +300,16 @@ details();fresh();
 function route(){
   const id=location.hash.startsWith('#/')?location.hash.slice(2):'';
   const racing=id==='race';
+  const quizzing=id==='quiz';
   const item=algorithms.find(s=>s.id===id);
-  $('homePage').hidden=!!item||racing;
+  $('homePage').hidden=!!item||racing||quizzing;
   $('workspace').hidden=!item;
   $('racePage').hidden=!racing;
-  if(racing){
+  $('quizPage').hidden=!quizzing;
+  if(quizzing){
+    pause();AlgoHiveRace.hide();AlgoHiveQuiz.show();
+    document.title='Interactive Quiz | AlgoHive';
+  }else if(racing){
     pause();AlgoHiveRace.show();
     document.title='Algorithm Race | AlgoHive';
   }else if(item){

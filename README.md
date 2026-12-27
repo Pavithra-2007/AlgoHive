@@ -26,12 +26,16 @@ Open Algorithm Race from the home page to run two sorting algorithms on identica
 
 Each sorting and searching visualizer shows pseudocode with the current operation highlighted, plus JavaScript, C, and Java reference functions. Enter 2–160 whole numbers from 0 to 100 in the custom array field. Ordered searches sort the supplied values before searching.
 
+## Interactive Quiz
+
+Predict the next pair of positions for sorting algorithms, or the next position checked for searching algorithms. Answers include immediate feedback and a score.
+
 ## Tests
 
 With Node.js installed, run:
 
 ```sh
-node --test sorts.test.js searches.test.js race.test.js learning.test.js code.test.js
+node --test sorts.test.js searches.test.js race.test.js learning.test.js
 ```
 
 ## Project files

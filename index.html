@@ -101,11 +101,34 @@
 <div id="algorithmList" class="algorithm-list"></div>
 <div class="search-heading"><p class="eyebrow">EXPLORE</p><h2>Searching algorithms</h2></div>
 <div id="searchList" class="algorithm-list"></div>
+<div class="race-entry quiz-entry">
+  <div><p class="eyebrow">PRACTICE</p><h2>Interactive Quiz</h2><p>Predict the next comparison and check your understanding.</p></div>
+  <a class="race-entry-link" href="#/quiz">Start a quiz →</a>
+</div>
 <div class="race-entry">
   <div><p class="eyebrow">LEARNING TOOLS</p><h2>Algorithm Race</h2><p>Compare two sorting algorithms on the same array.</p></div>
   <a class="race-entry-link" href="#/race">Open race →</a>
 </div>
 </section>
+<div id="quizPage" hidden>
+  <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Interactive Quiz</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
+  <section class="panel quiz-config">
+    <div><p class="eyebrow">PRACTICE MODE</p><h2>Predict the next comparison</h2><p>Choose an algorithm, then identify which two positions it compares next.</p></div>
+    <fieldset class="choice-group"><legend>Choose an algorithm</legend><div id="quizChoices" class="choice-list"></div></fieldset>
+    <div class="quiz-settings">
+      <label id="quizTargetControl" hidden>Search target<input id="quizTarget" type="number" min="0" max="100" value="50"></label>
+      <button id="newQuiz" type="button">New challenge</button>
+    </div>
+  </section>
+  <section class="panel quiz-card">
+    <div class="quiz-top"><span id="quizProgress" class="badge">Question 1</span><span id="quizScore">Score 0 / 0</span></div>
+    <p id="quizPrompt" class="quiz-prompt">Choose an algorithm to begin.</p>
+    <div id="quizArray" class="quiz-array" role="list" aria-label="Current array"></div>
+    <div id="quizAnswers" class="quiz-answers"></div>
+    <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite"></div>
+    <div class="quiz-actions"><button id="quizReveal" type="button">Show answer</button><button id="quizNext" type="button" class="primary">Next question</button></div>
+  </section>
+</div>
 <div id="racePage" hidden>
   <div class="detail-header"><a class="back-link" href="#/">← Back</a><h1>Algorithm Race</h1><img class="detail-logo" src="algohive-logo.svg" alt="AlgoHive"></div>
   <section class="panel race-config" aria-label="Race controls">
@@ -188,6 +211,6 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="quiz.js"></script><script src="app.js"></script>
 </body></html>
 

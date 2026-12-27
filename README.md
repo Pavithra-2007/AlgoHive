@@ -1,4 +1,4 @@
-# SortLab
+# AlgoHive
 
 An interactive sorting visualizer built with HTML, CSS, and JavaScript.
 
@@ -28,6 +28,7 @@ node --test sorts.test.js
 - `style.css` — responsive styling and animations
 - `app.js` — visualization and playback interface
 - `sorts.js` — sorting algorithm generators
-- `logo.svg` — SortLab logo
+- `algohive-logo.svg` — AlgoHive logo
 
 The site is static and can be hosted directly from the repository root.
+"# AlogoHive" 

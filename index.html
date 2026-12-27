@@ -167,7 +167,20 @@
 <div class="buffer-row"><span>Merged output</span><div id="outputBuffer" class="buffer"></div></div>
 <p id="mergeHint">Start or step forward to split the array.</p>
 </section>
-    <section id="walkthrough" class="walkthrough panel" aria-label="Code walkthrough"><div class="guide-heading"><div><p class="eyebrow">LEARN</p><h2>Code walkthrough</h2></div><span id="codeState">Ready</span></div><p class="code-caption">Pseudocode highlights the operation shown in the visualization.</p><ol id="codeLines"></ol></section>
+    <section id="walkthrough" class="walkthrough panel" aria-label="Code walkthrough"><div class="guide-heading"><div><p class="eyebrow">LEARN</p><h2>Code walkthrough</h2></div><span id="codeState">Ready</span></div><div class="code-tabs" role="tablist" aria-label="Algorithm code view">
+<button type="button" id="pseudoTab" role="tab" aria-selected="true" aria-controls="codePanel">Pseudocode</button>
+<button type="button" id="javascriptTab" role="tab" aria-selected="false" aria-controls="javascriptPanel">JavaScript</button><button type="button" id="cTab" role="tab" aria-selected="false" aria-controls="cPanel">C</button><button type="button" id="javaTab" role="tab" aria-selected="false" aria-controls="javaPanel">Java</button>
+</div>
+<div id="codePanel" role="tabpanel" aria-labelledby="pseudoTab">
+<p class="code-caption">Pseudocode highlights the operation shown in the visualization.</p>
+<ol id="codeLines"></ol>
+</div>
+<div id="javascriptPanel" role="tabpanel" aria-labelledby="javascriptTab" hidden>
+<p class="code-caption">JavaScript reference implementation</p>
+<pre class="source-code"><code id="sourceCode"></code></pre>
+</div>
+<div id="cPanel" role="tabpanel" aria-labelledby="cTab" hidden><p class="code-caption">C reference function</p><pre class="source-code"><code id="cSource"></code></pre></div>
+<div id="javaPanel" role="tabpanel" aria-labelledby="javaTab" hidden><p class="code-caption">Java reference function</p><pre class="source-code"><code id="javaSource"></code></pre></div></section>
     <section class="step-guide" aria-label="Step explanation"><div class="guide-heading"><p class="eyebrow">STEP EXPLANATION</p><span id="stepNumber">Step 0</span></div><p id="stepExplanation" aria-live="polite">Ready. Press Step to perform one operation.</p><div class="recent-operations"><p>Recent operations</p><ol id="history"></ol></div></section>
     <div class="stats"><div><span>Comparisons</span><strong id="comparisons">0</strong></div><div><span>Writes</span><strong id="writes">0</strong></div><div><span>Steps</span><strong id="steps">0</strong></div></div>
   </div>
@@ -175,6 +188,6 @@
 <section class="panel complexity-card"><h2>Time and space complexity</h2><div class="complexity"><div><span>Best</span><strong id="best"></strong></div><div><span>Average</span><strong id="average"></strong></div><div><span>Worst</span><strong id="worst"></strong></div><div><span>Extra space</span><strong id="space"></strong></div></div></section></div>
 </div>
 </main>
-<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="app.js"></script>
+<script src="sorts.js"></script><script src="searches.js"></script><script src="race-engine.js"></script><script src="race.js"></script><script src="learning.js"></script><script src="algorithm-code.js"></script><script src="algorithm-code-c.js"></script><script src="algorithm-code-java.js"></script><script src="app.js"></script>
 </body></html>
 

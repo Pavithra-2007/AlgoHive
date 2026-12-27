@@ -59,6 +59,8 @@ function makeArray(){
   return sorted;
 }
 function render(event){
+  if(arguments.length)lastVisualEvent=event;
+  else event=lastVisualEvent;
   const nodes=$('numberGrid').children;
   for(let i=0;i<values.length;i++){
     const el=nodes[i];
@@ -87,9 +89,14 @@ function buildTiles(){
   $('numberGrid').replaceChildren(frag);
 }
 let displayedGuide=null;
+let selectedCodeTab="pseudo";
+let lastVisualEvent=null;
 function renderWalkthrough(event){
   const guide=AlgoHiveLearning.guides[current().id];
   if(!guide)return;
+  $('sourceCode').textContent=AlgoHiveCode[current().id]||'Code example unavailable.';
+  $('cSource').textContent=AlgoHiveC[current().id]||'Code example unavailable.';
+  $('javaSource').textContent=AlgoHiveJava[current().id]||'Code example unavailable.';
   if(displayedGuide!==current().id){
     $('codeLines').replaceChildren(...guide[0].map(line=>{
       const li=document.createElement('li');
@@ -98,6 +105,12 @@ function renderWalkthrough(event){
     displayedGuide=current().id;
   }
   const active=!finished&&event?(event.line??guide[1][event.type]):undefined;
+  for(const [tab,panel] of [['pseudo','codePanel'],['javascript','javascriptPanel'],['c','cPanel'],['java','javaPanel']]){
+    const active=selectedCodeTab===tab;
+    $(panel).hidden=!active;
+    $(tab+'Tab').setAttribute('aria-selected',String(active));
+    $(tab+'Tab').tabIndex=active?0:-1;
+  }
   Array.from($('codeLines').children).forEach((line,i)=>{
     line.classList.toggle('current-line',i===active);
     if(i===active)line.setAttribute('aria-current','step');
@@ -191,7 +204,7 @@ function controls(){
 }
 function pause(){playing=false;cancelAnimationFrame(frame);last=0;controls();}
 function reset(){
-  pause();values=original.slice();foundIndex=-1;iterator=current().run(values,Number($('target').value));finished=false;
+  pause();values=original.slice();foundIndex=-1;lastVisualEvent=null;iterator=current().run(values,Number($('target').value));finished=false;
   counts={comparisons:0,writes:0,steps:0};recent=[];mergeNodes=new Map([[rangeKey(0,values.length),values.slice()]]);buildTiles();render();updateGuide();controls();
 }
 function fresh(){
@@ -267,6 +280,9 @@ $('target').addEventListener('change',()=>{if($('target').value==='')$('target')
 pattern.addEventListener('change',fresh);
 size.addEventListener('input',()=>{$('sizeValue').textContent=size.value;fresh();});
 speed.addEventListener('input',()=>{$('speedValue').textContent=speed.value+'%';});
+for(const tab of ['pseudo','javascript','c','java']){
+  $(tab+'Tab').addEventListener('click',()=>{selectedCodeTab=tab;render();});
+}
 $('customForm').addEventListener('submit',event=>{
   event.preventDefault();
   try{

@@ -24,14 +24,14 @@ Open Algorithm Race from the home page to run two sorting algorithms on identica
 
 ## Code walkthrough and custom arrays
 
-Each sorting and searching visualizer shows pseudocode with the current operation highlighted. Enter 2–160 whole numbers from 0 to 100 in the custom array field. Ordered searches sort the supplied values before searching.
+Each sorting and searching visualizer shows pseudocode with the current operation highlighted, plus JavaScript, C, and Java reference functions. Enter 2–160 whole numbers from 0 to 100 in the custom array field. Ordered searches sort the supplied values before searching.
 
 ## Tests
 
 With Node.js installed, run:
 
 ```sh
-node --test sorts.test.js searches.test.js race.test.js learning.test.js
+node --test sorts.test.js searches.test.js race.test.js learning.test.js code.test.js
 ```
 
 ## Project files
@@ -43,6 +43,7 @@ node --test sorts.test.js searches.test.js race.test.js learning.test.js
 - `searches.js` — searching algorithm generators
 - `race-engine.js` and `race.js` — race state and interface
 - `learning.js` — pseudocode and custom-array validation
+- `algorithm-code.js`, `algorithm-code-c.js`, and `algorithm-code-java.js` — reference functions in JavaScript, C, and Java
 - `algohive-logo.svg` — AlgoHive logo
 
 The site is static and can be hosted directly from the repository root.

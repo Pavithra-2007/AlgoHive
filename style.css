@@ -1136,3 +1136,24 @@ body:has(#racePage:not([hidden])) .app > header {display:none}
 @media (max-width:760px) {
   #workspace .walkthrough {grid-row:auto}
 }
+
+#workspace .code-tabs {display:flex;gap:6px;margin:10px 0 8px}
+#workspace .code-tabs button {
+  padding:6px 11px;border-radius:8px;border:1px solid #c6d9e8;
+  background:#eaf2fa;color:#39536d;font-size:12px;
+}
+#workspace .code-tabs button[aria-selected="true"] {
+  background:#d6efeb;border-color:#70bcb3;color:#205d58;font-weight:700;
+}
+#workspace .source-code {
+  max-height:430px;overflow:auto;margin:0;padding:14px;
+  border:1px solid #c9dceb;border-radius:9px;
+  background:#e6eff8;color:#223b57;
+  font:12px/1.55 ui-monospace,Consolas,monospace;
+  tab-size:2;white-space:pre;
+}
+#workspace #javascriptPanel[hidden],#workspace #codePanel[hidden] {display:none}
+#workspace #javascriptPanel .code-caption {margin-bottom:8px}
+@media(max-width:760px) {
+  #workspace .source-code {max-height:360px;font-size:11px}
+}
